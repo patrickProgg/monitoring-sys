@@ -62,8 +62,14 @@ class Monitoring_cont extends CI_Controller
                     ELSE b.capital_amt
                 END
             ), 0) AS total_loan_amount,
-            MAX(b.due_date) AS latest_due_date
-        ');
+            MAX(b.due_date) AS latest_due_date,
+            (
+                SELECT b2.total_amt
+                FROM tbl_loan b2
+                WHERE b2.cl_id = a.id
+                AND b2.status = "ongoing"
+            ) AS latest_running_balance
+        ', FALSE);
 
         $this->db->from('tbl_client as a');
         $this->db->join('tbl_loan as b', 'b.cl_id = a.id', 'left');

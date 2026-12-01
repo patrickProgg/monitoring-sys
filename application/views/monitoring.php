@@ -1171,7 +1171,7 @@
             },
             { data: 'loan_count', class: 'text-center' },
             {
-                data: 'total_loan_amount', class: 'text-end',
+                data: 'latest_running_balance', class: 'text-end',
                 render: function (data, type, row) {
                     return Number(data).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 }
