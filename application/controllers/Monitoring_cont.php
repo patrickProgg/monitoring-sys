@@ -37,7 +37,7 @@ class Monitoring_cont extends CI_Controller
             2 => 'a.address',
             3 => 'contact_no',
             4 => 'loan_count',
-            5 => 'total_loan_amount',
+            5 => 'latest_running_balance',
             6 => 'a.date_added',
             7 => 'latest_due_date'
         ];
