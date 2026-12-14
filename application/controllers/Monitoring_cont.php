@@ -148,6 +148,12 @@ class Monitoring_cont extends CI_Controller
 
         $status = $history ? '1' : '0';
 
+        if ($history) {
+            $this->db->where('a.status', '1');
+        } else {
+            $this->db->where('a.status', '0');
+        }
+
         // --- Total (unfiltered) ---
         $recordsTotal = $this->db
             ->where('status', $status)
@@ -1090,7 +1096,7 @@ class Monitoring_cont extends CI_Controller
         $sheet->getStyle('D' . $excelRow)
             ->getNumberFormat()
             ->setFormatCode('#,##0.00');
-            
+
         $sheet->setCellValue('E' . $excelRow, (float) $pullOutData['total_capital_pullout']);
         $sheet->getStyle('E' . $excelRow)->getAlignment()
             ->setHorizontal(Alignment::HORIZONTAL_CENTER);
