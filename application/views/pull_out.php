@@ -650,7 +650,7 @@
                                             </div>
                                             <div class="form-check">
                                                 <input class="form-check-input" type="radio" id="fee_christmas"
-                                                    name="withdrawal_category" value="fee_christmas" data-label="Christmas">
+                                                    name="withdrawal_category" value="christmas" data-label="Christmas">
                                                 <label class="form-check-label" for="fee_christmas">
                                                     <i class="fas fa-tree text-success me-1"></i> Christmas
                                                 </label>
@@ -1487,7 +1487,8 @@
                             'ticket': { label: 'Ticket', color: 'info', icon: 'fa-ticket-alt' },
                             'profit': { label: 'Profit', color: 'success', icon: 'fa-chart-line' },
                             'expansion': { label: 'Expansion', color: 'primary', icon: 'fa-expand-arrows-alt' },
-                            'capital': { label: 'Capital', color: 'secondary', icon: 'fa-building' }
+                            'capital': { label: 'Capital', color: 'secondary', icon: 'fa-building' },
+                            'christmas': { label: 'Christmas', color: 'danger', icon: 'fa-gift' }
                         };
 
                         function getCategoryBadge(category) {
@@ -1866,7 +1867,8 @@
             'ticket': 'Ticket',
             'profit': 'Profit',
             'expansion': 'Expansion',
-            'capital': 'Capital'
+            'capital': 'Capital',
+            'christmas': 'Christmas'
         };
 
         Swal.fire({
