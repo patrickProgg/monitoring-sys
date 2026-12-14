@@ -540,7 +540,7 @@
                                                     <div class="card-body p-3">
                                                         <label
                                                             class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-tree me-2 text-secondary"
+                                                            <i class="fas fa-tree me-2 text-success"
                                                                 style="font-size: 8px;"></i>
                                                             Christmas
                                                         </label>
