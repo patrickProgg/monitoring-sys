@@ -202,13 +202,6 @@ class Monitoring_cont extends CI_Controller
             ->group_by('a.id')
             ->order_by($orderColumn, $orderDir, FALSE);
 
-        if ($history) {
-            $this->db->where('a.status', '1');
-        } else {
-            $this->db->where('a.status', '0');
-        }
-
-
         if ($searchValue !== '') {
             $this->db->group_start()
                 ->like('a.full_name', $searchValue)

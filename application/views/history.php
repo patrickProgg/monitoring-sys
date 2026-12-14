@@ -356,7 +356,7 @@
             data: function (d) {
                 d.start = d.start || 0;
                 d.length = d.length || 10;
-                d.history = true;
+                d.history = 1;
             },
             dataType: 'json',
             error: function (xhr, status, error) {
