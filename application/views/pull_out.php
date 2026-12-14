@@ -171,7 +171,7 @@
 
                         <div class="total-box">
                             <div class="total-label">
-                                <i class="bx bx-bar-chart me-1"></i> Pondo Pull Out for Expansion
+                                <i class="bx bx-bar-chart me-1"></i> For Expansion
                             </div>
                             <div class="total-value" id="totalPullOut">₱0.00</div>
                         </div>
