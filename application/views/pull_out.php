@@ -306,7 +306,7 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-tree me-1"></i> CHRISTMAS
+                                                    <i class="fas fa-tree me-1"></i> CHRISTMAS FUND
                                                 </label>
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
