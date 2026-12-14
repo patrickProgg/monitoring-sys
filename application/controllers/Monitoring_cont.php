@@ -148,12 +148,6 @@ class Monitoring_cont extends CI_Controller
 
         $status = $history ? '1' : '0';
 
-        if ($history) {
-            $this->db->where('a.status', '1');
-        } else {
-            $this->db->where('a.status', '0');
-        }
-
         // --- Total (unfiltered) ---
         $recordsTotal = $this->db
             ->where('status', $status)
@@ -207,6 +201,13 @@ class Monitoring_cont extends CI_Controller
             ->where('a.status', $status)
             ->group_by('a.id')
             ->order_by($orderColumn, $orderDir, FALSE);
+
+        if ($history) {
+            $this->db->where('a.status', '1');
+        } else {
+            $this->db->where('a.status', '0');
+        }
+
 
         if ($searchValue !== '') {
             $this->db->group_start()
