@@ -14,7 +14,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        width: 110px;
+        width: 120px;
     }
 
     .total-label {
