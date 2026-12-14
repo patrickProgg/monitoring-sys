@@ -1206,6 +1206,9 @@
                             case 'capital':
                                 categoryBalance = parseFloat(res.capital) || 0;
                                 break;
+                            case 'christmas':
+                                categoryBalance = parseFloat(res.christmas) || 0;
+                                break;
                             default:
                                 categoryBalance = parseFloat(res.total_pullout) || 0;
                         }
