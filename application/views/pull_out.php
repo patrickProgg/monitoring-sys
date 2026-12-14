@@ -18,13 +18,13 @@
     }
 
     .total-label {
-        font-size: 8px;
+        font-size: 10px;
         color: #6c757d;
         font-weight: 500;
     }
 
     .total-value {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 600;
         color: var(--blue);
         line-height: 1.2;
