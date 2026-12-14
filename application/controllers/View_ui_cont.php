@@ -98,7 +98,7 @@ class View_ui_cont extends CI_Controller
             ->select_sum('tbl_loan.capital_amt')
             ->from('tbl_loan')
             ->join('tbl_client', 'tbl_loan.cl_id = tbl_client.id')
-            ->where('tbl.loan.status', 'ongoing')
+            ->where('tbl_loan.status', 'ongoing')
             ->get()
             ->row()
             ->capital_amt ?: 0;
