@@ -443,16 +443,17 @@ class View_ui_cont extends CI_Controller
 
         $loan_status_data = $this->db
             ->select("
-        CASE 
-            WHEN l.complete_date IS NOT NULL THEN 'completed'
-            WHEN l.due_date < '$today' THEN 'overdue'
-            ELSE COALESCE(l.status, 'active')
-        END as status,
-        COUNT(*) as count, 
-        SUM(l.total_amt) as total
-    ")
+                CASE 
+                    WHEN l.complete_date IS NOT NULL THEN 'completed'
+                    WHEN l.due_date < '$today' THEN 'overdue'
+                    ELSE COALESCE(l.status, 'active')
+                END as status,
+                COUNT(*) as count, 
+                SUM(l.total_amt) as total
+            ")
             ->from('tbl_loan l')
             ->join('tbl_client c', 'l.cl_id = c.id')
+            ->where('l.added_amt != 0 AND l.status != "ongoing"')
             ->group_by('status')
             ->get()
             ->result_array();

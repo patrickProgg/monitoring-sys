@@ -4,6 +4,7 @@
         pointer-events: none;
         transition: filter 0.2s ease;
     }
+
     .total-box {
         background: linear-gradient(135deg, var(--light-blue), #ffffff);
         border-radius: 12px;
@@ -183,6 +184,13 @@
 
                         <div class="total-box">
                             <div class="total-label">
+                                <i class="bx bx-gift me-1"></i> Christmas
+                            </div>
+                            <div class="total-value" id="totalChristmas">₱0.00</div>
+                        </div>
+
+                        <div class="total-box">
+                            <div class="total-label">
                                 <i class="bx bx-money me-1"></i> Total Amount
                             </div>
                             <div class="total-value" id="totalAmount">₱0.00</div>
@@ -296,6 +304,21 @@
                                                         min="0" step="0.01">
                                                 </div>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold text-muted small mb-2">
+                                                    <i class="fas fa-tree me-1"></i> CHRISTMAS
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-0 fw-bold">₱</span>
+                                                    <input type="number"
+                                                        class="form-control form-control-lg fw-bold text-danger"
+                                                        id="christmas" name="christmas" readonly
+                                                        style="background-color: #f8f9fa;">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-4">
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
                                                     <i class="fas fa-calculator me-1"></i> TOTAL PULL OUT
@@ -509,6 +532,31 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <!-- Christmas -->
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                            <div class="row g-0">
+                                                <div class="col">
+                                                    <div class="card-body p-3">
+                                                        <label
+                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                            <i class="fas fa-tree me-2 text-secondary"
+                                                                style="font-size: 8px;"></i>
+                                                            Christmas
+                                                        </label>
+                                                        <div class="d-flex align-items-end">
+                                                            <span class="text-muted me-1">₱</span>
+                                                            <input type="text"
+                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
+                                                                id="christmas_balance" value="0.00" readonly
+                                                                style="background: transparent; height: auto; width: auto;">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -599,6 +647,13 @@
                                                     name="withdrawal_category" value="capital" data-label="Capital">
                                                 <label class="form-check-label" for="fee_capital">
                                                     <i class="fas fa-building text-primary me-1"></i> Capital
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="fee_christmas"
+                                                    name="withdrawal_category" value="christmas" data-label="Christmas">
+                                                <label class="form-check-label" for="fee_christmas">
+                                                    <i class="fas fa-tree text-success me-1"></i> Christmas
                                                 </label>
                                             </div>
                                         </div>
@@ -784,6 +839,7 @@
                     $('#totalProfit').text('₱' + parseFloat(json.total_profit).toLocaleString('en-PH', { minimumFractionDigits: 2 }));
                     $('#totalPullOut').text('₱' + parseFloat(json.total_pull_out).toLocaleString('en-PH', { minimumFractionDigits: 2 }));
                     $('#totalPullOutCapital').text('₱' + parseFloat(json.total_pull_out_capital).toLocaleString('en-PH', { minimumFractionDigits: 2 }));
+                    $('#totalChristmas').text('₱' + parseFloat(json.total_christmas).toLocaleString('en-PH', { minimumFractionDigits: 2 }));
                     $('#totalAmount').text('₱' + parseFloat(json.total_amt).toLocaleString('en-PH', { minimumFractionDigits: 2 }));
                 }
                 return json.data;
@@ -930,13 +986,14 @@
         let profit = parseFloat($('#profit').val()) || 0;
         let pull_out = parseFloat($('#pull_out').val()) || 0;
         let pull_out_capital = parseFloat($('#pull_out_capital').val()) || 0;
+        let christmas = parseFloat($('#christmas').val()) || 0;
 
-        let total = process_fee + ticket + profit + pull_out + pull_out_capital;
+        let total = process_fee + ticket + profit + pull_out + pull_out_capital + christmas;
 
         $('#total_amt').val(total.toFixed(2));
     }
 
-    $('#process_fee, #ticket, #profit, #pull_out, #pull_out_capital').on('input', calculateTotal);
+    $('#process_fee, #ticket, #profit, #pull_out, #pull_out_capital, #christmas').on('input', calculateTotal);
 
     function openModal(action, row) {
 
@@ -961,6 +1018,7 @@
             $('#profit').val(row.profit_share);
             $('#pull_out').val(row.pull_out);
             $('#pull_out_capital').val(row.pull_out_capital);
+            $('#christmas').val(row.christmas);
             $('#total_amt').val(row.total_pull_out);
             $('#date_added').val(row.date_added);
         }
@@ -982,6 +1040,7 @@
             profit: parseFloat($('#profit').val()) || 0,
             pull_out: parseFloat($('#pull_out').val()) || 0,
             pull_out_capital: parseFloat($('#pull_out_capital').val()) || 0,
+            christmas: parseFloat($('#christmas').val()) || 0,
             total_amt: parseFloat($('#total_amt').val()) || 0,
             date_added: $('#date_added').val().trim()
         };
