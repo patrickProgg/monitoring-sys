@@ -891,6 +891,13 @@
                 }
             },
             {
+                data: 'christmas',
+                class: 'text-end',
+                render: function (data, type, row) {
+                    return Number(data).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+            },
+            {
                 data: 'total_pull_out',
                 class: 'text-end',
                 render: function (data, type, row) {
