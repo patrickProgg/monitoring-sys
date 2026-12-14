@@ -1112,11 +1112,11 @@ class Monitoring_cont extends CI_Controller
             ->getNumberFormat()
             ->setFormatCode('#,##0.00');
 
-        $sheet->mergeCells('A1:D1');
-        $sheet->getStyle('A1:D1' . $excelRow)->getAlignment()
+        $sheet->mergeCells('A1:G1');
+        $sheet->getStyle('A1:G1' . $excelRow)->getAlignment()
             ->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
-        $sheet->getStyle('A1:D3')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A1:G3')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
 
         $totalRows = ['A2', 'B2', 'C2', 'D2', 'E2', 'F2', 'G2'];
         foreach ($totalRows as $cell) {
