@@ -22,17 +22,14 @@ class Monitoring_cont extends CI_Controller
 
     public function get_client()
     {
-        $start = (int) $this->input->post('start');
-        $length = (int) $this->input->post('length');
-        $searchPost = $this->input->post('search');
-        $searchValue = isset($searchPost['value']) ? trim($searchPost['value']) : '';
-        $history = (int) $this->input->post('history');
+        $start = $this->input->post('start');
+        $length = $this->input->post('length');
+        $searchValue = trim($this->input->post('search')['value']);
+        $history = $this->input->post('history');
 
         $order = $this->input->post('order');
-        $orderIdx = isset($order[0]['column']) ? (int) $order[0]['column'] : 0;
-        $orderDir = strtoupper($order[0]['dir'] ?? 'DESC');
-        if (!in_array($orderDir, ['ASC', 'DESC']))
-            $orderDir = 'DESC';
+        $orderColumnIndex = isset($order[0]['column']) ? $order[0]['column'] : 0;
+        $orderDir = isset($order[0]['dir']) ? $order[0]['dir'] : 'DESC';
 
         $columns = [
             0 => 'a.acc_no',
@@ -42,81 +39,84 @@ class Monitoring_cont extends CI_Controller
             4 => 'loan_count',
             5 => 'latest_running_balance',
             6 => 'a.date_added',
-            7 => 'latest_due_date',
+            7 => 'latest_due_date'
         ];
-        $orderColumn = $columns[$orderIdx] ?? 'a.id';
 
-        $status = $history ? '1' : '0';
+        $orderColumn = $columns[$orderColumnIndex];
 
-        // --- Total (unfiltered) ---
-        $recordsTotal = $this->db
-            ->where('status', $status)
-            ->count_all_results('tbl_client');
+        $subquery = '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p';
 
-        // --- Filtered count (same WHERE as main, no aggregates) ---
-        $this->db->from('tbl_client as a')->where('a.status', $status);
-        if ($searchValue !== '') {
-            $this->db->group_start()
-                ->like('a.full_name', $searchValue)
-                ->or_like('a.address', $searchValue)
-                ->or_like('a.contact_no_1', $searchValue)
-                ->or_like('a.contact_no_2', $searchValue)
-                ->or_like('a.date_added', $searchValue)
-                ->or_like('a.acc_no', $searchValue)
-                ->group_end();
-        }
-        $recordsFiltered = $this->db->count_all_results();
-
-        // --- Main data query ---
         $this->db->select('
-        a.id, a.acc_no, a.full_name, a.address, a.date_added,
-        a.contact_no_1, a.contact_no_2,
-        CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
-        COUNT(DISTINCT b.id) AS loan_count,
-        COALESCE(SUM(
-            CASE 
-                WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
-                ELSE b.capital_amt
-            END
-        ), 0) AS total_loan_amount,
-        MAX(CASE WHEN b.status = "ongoing" THEN b.due_date END) AS latest_due_date,
-        (SELECT b2.capital_amt FROM tbl_loan b2
-         WHERE b2.cl_id = a.id AND b2.status = "ongoing"
-         ORDER BY b2.id DESC LIMIT 1) AS latest_running_balance
-    ', FALSE)
-            ->from('tbl_client as a')
-            ->join('tbl_loan as b', 'b.cl_id = a.id', 'left')
-            ->join(
-                '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p',
-                'p.loan_id = b.id',
-                'left'
-            )
-            ->where('a.status', $status)
-            ->group_by('a.id')
-            ->order_by($orderColumn, $orderDir, FALSE);
+            a.id,
+            a.acc_no,
+            a.full_name,
+            a.address,
+            a.date_added,
+            a.contact_no_1,
+            a.contact_no_2,
+            CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
+            COUNT(b.id) AS loan_count,
+            COALESCE(SUM(
+                CASE 
+                    WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
+                    ELSE b.capital_amt
+                END
+            ), 0) AS total_loan_amount,
+            MAX(b.due_date) AS latest_due_date,
+            (
+                SELECT b2.capital_amt
+                FROM tbl_loan b2
+                WHERE b2.cl_id = a.id
+                AND b2.status = "ongoing"
+            ) AS latest_running_balance
+        ', FALSE);
 
-        if ($searchValue !== '') {
-            $this->db->group_start()
-                ->like('a.full_name', $searchValue)
-                ->or_like('a.address', $searchValue)
-                ->or_like('a.contact_no_1', $searchValue)
-                ->or_like('a.contact_no_2', $searchValue)
-                ->or_like('a.date_added', $searchValue)
-                ->or_like('a.acc_no', $searchValue)
-                ->group_end();
+        $this->db->from('tbl_client as a');
+        $this->db->join('tbl_loan as b', 'b.cl_id = a.id', 'left');
+        $this->db->join($subquery, 'p.loan_id = b.id', 'left');
+
+        if ($history) {
+            $this->db->where('a.status', '1');
+        } else {
+            $this->db->where('a.status', '0');
         }
 
-        if ($length > 0) {
-            $this->db->limit($length, $start);
+        $this->db->group_by('a.id');
+
+        if ($history) {
+            $this->db->where('a.status', '1');
+        } else {
+            $this->db->where('a.status', '0');
         }
 
-        $data = $this->db->get()->result_array();
+        if (!empty($searchValue)) {
+            $this->db->group_start();
+            $this->db->like('a.full_name', $searchValue);
+            $this->db->or_like('a.address', $searchValue);
+            $this->db->or_like('a.contact_no_1', $searchValue);
+            $this->db->or_like('a.contact_no_2', $searchValue);
+            $this->db->or_like('a.date_added', $searchValue);
+            $this->db->or_like('a.acc_no', $searchValue);
+            $this->db->group_end();
+        }
+
+        $this->db->group_by('a.id');
+
+        $this->db->order_by($orderColumn, $orderDir);
+
+        $subQuery = clone $this->db;
+        $recordsFiltered = $subQuery->get()->num_rows();
+
+        $this->db->limit($length, $start);  
+
+        $query = $this->db->get();
+        $data = $query->result_array();
 
         echo json_encode([
-            'draw' => (int) $this->input->post('draw'),
-            'recordsTotal' => $recordsTotal,
-            'recordsFiltered' => $recordsFiltered,
-            'data' => $data,
+            "draw" => intval($this->input->post('draw')),
+            "recordsTotal" => $recordsFiltered,
+            "recordsFiltered" => $recordsFiltered,
+            "data" => $data
         ]);
     }
 
