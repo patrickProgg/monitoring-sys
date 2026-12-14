@@ -184,7 +184,7 @@
 
                         <div class="total-box">
                             <div class="total-label">
-                                <i class="bx bx-gift me-1"></i> Christmas
+                                <i class="bx bx-gift me-1"></i> Christmas Fund
                             </div>
                             <div class="total-value" id="totalChristmas">₱0.00</div>
                         </div>
@@ -208,7 +208,7 @@
                                 <th style="width: 11%; vertical-align: middle;">SHARING PROFIT</th>
                                 <th style="width: 13%; vertical-align: middle;">PONDO PULL OUT FOR EXPANSION</th>
                                 <th style="width: 11%; vertical-align: middle;">PULL OUT CAPITAL</th>
-                                <th style="width: 10%; vertical-align: middle;">CHRISTMAS</th>
+                                <th style="width: 10%; vertical-align: middle;">CHRISTMAS FUND</th>
                                 <th style="width: 10%; vertical-align: middle;">TOTAL AMT</th>
                                 <th style="width: 11%; vertical-align: middle; text-align: center;">ACTION</th>
                             </tr>
@@ -542,7 +542,7 @@
                                                             class="text-muted small text-uppercase fw-bold d-block mb-1">
                                                             <i class="fas fa-circle me-2 text-success"
                                                                 style="font-size: 8px;"></i>
-                                                            Christmas
+                                                            Christmas Fund
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
@@ -652,7 +652,7 @@
                                                 <input class="form-check-input" type="radio" id="fee_christmas"
                                                     name="withdrawal_category" value="christmas" data-label="Christmas">
                                                 <label class="form-check-label" for="fee_christmas">
-                                                    <i class="fas fa-tree text-success me-1"></i> Christmas
+                                                    <i class="fas fa-tree text-success me-1"></i> Christmas Fund
                                                 </label>
                                             </div>
                                         </div>
@@ -1488,7 +1488,7 @@
                             'profit': { label: 'Profit', color: 'success', icon: 'fa-chart-line' },
                             'expansion': { label: 'Expansion', color: 'primary', icon: 'fa-expand-arrows-alt' },
                             'capital': { label: 'Capital', color: 'secondary', icon: 'fa-building' },
-                            'christmas': { label: 'Christmas', color: 'danger', icon: 'fa-gift' }
+                            'christmas': { label: 'Christmas Fund', color: 'danger', icon: 'fa-gift' }
                         };
 
                         function getCategoryBadge(category) {
@@ -1667,7 +1667,7 @@
                                     <option value="profit" ${category === 'profit' ? 'selected' : ''}>Profit</option>
                                     <option value="expansion" ${category === 'expansion' ? 'selected' : ''}>Expansion</option>
                                     <option value="capital" ${category === 'capital' ? 'selected' : ''}>Capital</option>
-                                    <option value="christmas" ${category === 'christmas' ? 'selected' : ''}>Christmas</option>
+                                    <option value="christmas" ${category === 'christmas' ? 'selected' : ''}>Christmas Fund</option>
                                 </select>
                             </div>
                             <div class="mb-3">
@@ -1868,7 +1868,7 @@
             'profit': 'Profit',
             'expansion': 'Expansion',
             'capital': 'Capital',
-            'christmas': 'Christmas'
+            'christmas': 'Christmas Fund'
         };
 
         Swal.fire({
