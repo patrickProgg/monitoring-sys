@@ -650,7 +650,7 @@
                                             </div>
                                             <div class="form-check">
                                                 <input class="form-check-input" type="radio" id="fee_christmas"
-                                                    name="withdrawal_category" value="christmas" data-label="Christmas">
+                                                    name="withdrawal_category" value="fee_christmas" data-label="Christmas">
                                                 <label class="form-check-label" for="fee_christmas">
                                                     <i class="fas fa-tree text-success me-1"></i> Christmas
                                                 </label>
