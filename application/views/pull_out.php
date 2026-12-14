@@ -306,14 +306,13 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-tree me-1"></i> CHRISTMAS
+                                                    <i class="fas fa-coins me-1"></i> CHRISTMAS
                                                 </label>
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
-                                                    <input type="number"
-                                                        class="form-control form-control-lg fw-bold text-danger"
-                                                        id="christmas" name="christmas"
-                                                        style="background-color: #f8f9fa;">
+                                                    <input type="number" class="form-control form-control-lg"
+                                                        placeholder="0.00" id="christmas" name="christmas"
+                                                        min="0" step="0.01">
                                                 </div>
                                             </div>
                                         </div>
