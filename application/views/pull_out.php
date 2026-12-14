@@ -14,17 +14,17 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        width: 130px;
+        width: 110px;
     }
 
     .total-label {
-        font-size: 10px;
+        font-size: 8px;
         color: #6c757d;
         font-weight: 500;
     }
 
     .total-value {
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         color: var(--blue);
         line-height: 1.2;
