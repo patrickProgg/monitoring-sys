@@ -1178,7 +1178,7 @@
                     maximumFractionDigits: 2
                 }));
 
-                $('#christmas_balance').val(parseFloat(res.capital).toLocaleString('en-US', {
+                $('#christmas_balance').val(parseFloat(res.christmas).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
