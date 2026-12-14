@@ -217,19 +217,19 @@
 
         <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
             <!-- <i class='bx bx-coins' style="background: rgba(255, 184, 102, 0.2); color: rgba(255, 184, 102, 1);"></i> -->
-            <span class="text" style="color: green;">
-                <h3>₱ <?= number_format($active_capital, 2) ?>
+            <span class="text text-success">
+                <h3 class="text-success">₱ <?= number_format($active_capital, 2) ?>
                 </h3>
-                <p>Total Active Capital</p>
+                <p class="text-success">Total Active Capital</p>
             </span>
         </li>
 
         <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
             <!-- <i class='bx bx-coins' style="background: rgba(255, 184, 102, 0.2); color: rgba(255, 184, 102, 1);"></i> -->
-            <span class="text" style="color: red;">
-                <h3 style="color: red;">₱ <?= number_format($total_capital, 2) ?>
+            <span class="text text-danger">
+                <h3 class="text-danger">₱ <?= number_format($total_capital, 2) ?>
                 </h3>
-                <p style="color: red;">Total Released Capital</p>
+                <p class="text-danger">Total Released Capital</p>
             </span>
         </li>
 
