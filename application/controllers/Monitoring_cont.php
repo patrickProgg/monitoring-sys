@@ -1029,17 +1029,21 @@ class Monitoring_cont extends CI_Controller
         $sheet->getColumnDimension('B')->setWidth(15);
         $sheet->getColumnDimension('C')->setWidth(15);
         $sheet->getColumnDimension('D')->setWidth(15);
+        $sheet->getColumnDimension('E')->setWidth(15);
+        $sheet->getColumnDimension('F')->setWidth(15);
+        $sheet->getColumnDimension('G')->setWidth(15);
 
         $loanData = $this->get_monthly_data($selectedDate);
         $loanDataPayment = $this->get_monthly_data_payments($selectedDate);
         $expensesData = $this->get_monthly_expenses($selectedDate);
+        $pullOutData = $this->get_monthly_pullout($selectedDate);
 
         $formattedDate = date('F Y', strtotime($selectedDate));
 
         $data = [
             [$formattedDate],
-            ["Collection", "Release", "Interest", "Expenses"],
-            ["", "", "", ""]
+            ["Collection", "Release", "Interest", "Expenses", "Pull Out Capital", "Profit Sharing", "Christmas"],
+            ["", "", "", "", "", "", ""]
 
         ];
 
@@ -1086,6 +1090,27 @@ class Monitoring_cont extends CI_Controller
         $sheet->getStyle('D' . $excelRow)
             ->getNumberFormat()
             ->setFormatCode('#,##0.00');
+            
+        $sheet->setCellValue('E' . $excelRow, (float) $pullOutData['total_capital_pullout']);
+        $sheet->getStyle('E' . $excelRow)->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('E' . $excelRow)
+            ->getNumberFormat()
+            ->setFormatCode('#,##0.00');
+
+        $sheet->setCellValue('F' . $excelRow, (float) $pullOutData['total_profit_share']);
+        $sheet->getStyle('F' . $excelRow)->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('F' . $excelRow)
+            ->getNumberFormat()
+            ->setFormatCode('#,##0.00');
+
+        $sheet->setCellValue('G' . $excelRow, (float) $pullOutData['total_christmas']);
+        $sheet->getStyle('G' . $excelRow)->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('G' . $excelRow)
+            ->getNumberFormat()
+            ->setFormatCode('#,##0.00');
 
         $sheet->mergeCells('A1:D1');
         $sheet->getStyle('A1:D1' . $excelRow)->getAlignment()
@@ -1093,48 +1118,18 @@ class Monitoring_cont extends CI_Controller
 
         $sheet->getStyle('A1:D3')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
 
-        $totalRows = ['A2', 'B2', 'C2', 'D2'];
+        $totalRows = ['A2', 'B2', 'C2', 'D2', 'E2', 'F2', 'G2'];
         foreach ($totalRows as $cell) {
             $sheet->getStyle($cell)->getFont()->setBold(true);
         }
 
-        $dangerCells = ['A3', 'B3', 'C3', 'D3'];
+        $dangerCells = ['A3', 'B3', 'C3', 'D3', 'E3', 'F3', 'G3'];
 
         foreach ($dangerCells as $cell) {
             $sheet->getStyle($cell)->getFont()
                 ->setBold(true)
                 ->getColor()->setARGB(Color::COLOR_RED);
         }
-
-        // $saveFolder = "C:/laragon/www/MONTHLY_REPORT";
-        // if (!is_dir($saveFolder))
-        //     mkdir($saveFolder, 0777, true);
-
-        // $filePath = $saveFolder . "/" . $formattedDate . ".xlsx";
-
-        // if (file_exists($filePath)) {
-        //     // unlink($filePath); // Delete the existing file
-        //     $response = [
-        //         'status' => 'warning',
-        //         'message' => 'Monthly report for ' . $formattedDate . ' has already been generated.',
-        //     ];
-
-        //     echo json_encode($response);
-        //     return;
-        // }
-
-        // $writer = new Xlsx($spreadsheet);
-        // $writer->save($filePath);
-
-        // if ($writer) {
-        //     echo json_encode([
-        //         'status' => 'success'
-        //     ]);
-        // } else {
-        //     echo json_encode([
-        //         'status' => 'error'
-        //     ]);
-        // }
 
         $writer = new Xlsx($spreadsheet);
 
@@ -1783,6 +1778,26 @@ class Monitoring_cont extends CI_Controller
         ');
 
         $this->db->from('tbl_expenses');
+
+        $this->db->where('date_added >=', $startMonth);
+        $this->db->where('date_added <=', $endMonth);
+        $this->db->where('status !=', '1');
+
+        return $this->db->get()->row_array();
+    }
+
+    private function get_monthly_pullout($selectedDate)
+    {
+        $startMonth = date('Y-m-01', strtotime($selectedDate));
+        $endMonth = date('Y-m-t', strtotime($selectedDate));
+
+        $this->db->select('
+            SUM(pull_out_capital) as total_capital_pullout,
+            SUM(profit_share) as total_profit_share,
+            SUM(christmas) as total_christmas,
+        ');
+
+        $this->db->from('tbl_pullout');
 
         $this->db->where('date_added >=', $startMonth);
         $this->db->where('date_added <=', $endMonth);
