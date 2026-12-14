@@ -1178,6 +1178,11 @@
                     maximumFractionDigits: 2
                 }));
 
+                $('#christmas_balance').val(parseFloat(res.capital).toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }));
+
                 // Function to update max withdrawable based on selected category
                 function updateMaxWithdrawable() {
                     let selectedCategory = $('input[name="withdrawal_category"]:checked');
