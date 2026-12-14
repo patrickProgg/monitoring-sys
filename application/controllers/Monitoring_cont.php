@@ -1797,7 +1797,7 @@ class Monitoring_cont extends CI_Controller
             SUM(christmas) as total_christmas,
         ');
 
-        $this->db->from('tbl_pullout');
+        $this->db->from('tbl_pull_out');
 
         $this->db->where('date_added >=', $startMonth);
         $this->db->where('date_added <=', $endMonth);
