@@ -312,7 +312,7 @@
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
                                                     <input type="number"
                                                         class="form-control form-control-lg fw-bold text-danger"
-                                                        id="christmas" name="christmas" readonly
+                                                        id="christmas" name="christmas"
                                                         style="background-color: #f8f9fa;">
                                                 </div>
                                             </div>
