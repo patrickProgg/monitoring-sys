@@ -1663,6 +1663,7 @@
                                     <option value="profit" ${category === 'profit' ? 'selected' : ''}>Profit</option>
                                     <option value="expansion" ${category === 'expansion' ? 'selected' : ''}>Expansion</option>
                                     <option value="capital" ${category === 'capital' ? 'selected' : ''}>Capital</option>
+                                    <option value="christmas" ${category === 'christmas' ? 'selected' : ''}>Christmas</option>
                                 </select>
                             </div>
                             <div class="mb-3">
