@@ -217,7 +217,7 @@
 
         <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
             <!-- <i class='bx bx-coins' style="background: rgba(255, 184, 102, 0.2); color: rgba(255, 184, 102, 1);"></i> -->
-            <span class="text">
+            <span class="text" style="color: green;">
                 <h3>₱ <?= number_format($active_capital, 2) ?>
                 </h3>
                 <p>Total Active Capital</p>
@@ -226,10 +226,10 @@
 
         <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
             <!-- <i class='bx bx-coins' style="background: rgba(255, 184, 102, 0.2); color: rgba(255, 184, 102, 1);"></i> -->
-            <span class="text">
-                <h3>₱ <?= number_format($total_capital, 2) ?>
+            <span class="text" style="color: red;">
+                <h3 style="color: red;">₱ <?= number_format($total_capital, 2) ?>
                 </h3>
-                <p>Total Released Capital</p>
+                <p style="color: red;">Total Released Capital</p>
             </span>
         </li>
 
@@ -1098,7 +1098,7 @@
         // Initialize with horizontal bar chart
         createHorizontalBarChart();
     });
-   
+
     $(document).ready(function () {
         // Track current values
         let currentDate = $('#selected_date').val();
