@@ -3,8 +3,6 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class View_ui_cont extends CI_Controller
 {
-
-    // -------------------------ibalik ra og mo bayad na--------------------
     function __construct()
     {
         parent::__construct();
@@ -16,7 +14,6 @@ class View_ui_cont extends CI_Controller
             redirect('login');
         }
     }
-    // -------------------------ibalik ra og mo bayad na--------------------
 
     // function __construct()
     // {
@@ -53,18 +50,7 @@ class View_ui_cont extends CI_Controller
         $data['total_client'] = $this->db
             ->where('status !=', '1')
             ->count_all_results('tbl_client');
-
-        // $this->db->select_sum('
-        //     CASE 
-        //         WHEN tbl_loan.status = "overdue" THEN COALESCE(p.payment_total, 0)
-        //         ELSE tbl_loan.total_amt
-        //     END',
-        //     'total_amt'
-        // );
-
-        // // Subquery to sum payments per loan
-        // $subquery = '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) AS p';
-
+       
         $sql = "
             WITH loan_data AS (
                 SELECT 
@@ -409,65 +395,7 @@ class View_ui_cont extends CI_Controller
         $data['today_payments'] = $today_query->row()->amt ?: 0;
 
 
-        // ========== LOAN STATISTICS WITH CLIENT FILTER ==========
-        // Get loan status data for chart with client filter
-        // $loan_status_data = $this->db
-        //     ->select('l.status, COUNT(*) as count, SUM(l.total_amt) as total')
-        //     ->from('tbl_loan l')
-        //     ->join('tbl_client c', 'l.cl_id = c.id')
-        //     // ->where('c.status !=', '1')
-        //     ->group_by('l.status')
-        //     ->get()
-        //     ->result_array();
-
-        // $data['loan_status_counts'] = [];
-        // foreach ($loan_status_data as $row) {
-        //     $data['loan_status_counts'][$row['status']] = $row['count'];
-        // }
-
-        // $today = date('Y-m-d');
-
-        // $loan_status_data = $this->db
-        //     ->select("
-        //         CASE 
-        //             WHEN l.complete_date IS NOT NULL THEN 'completed'
-        //             WHEN l.due_date < '$today' THEN 'overdue'
-        //             ELSE COALESCE(l.status, 'active')
-        //         END as status,
-        //         COUNT(*) as count, 
-        //         SUM(l.total_amt) as total
-        //     ")
-        //     ->from('tbl_loan l')
-        //     ->join('tbl_client c', 'l.cl_id = c.id')
-        //     ->group_by('status')
-        //     ->get()
-        //     ->result_array();
-
-        // $data['loan_status_counts'] = [];
-        // foreach ($loan_status_data as $row) {
-        //     $data['loan_status_counts'][$row['status']] = $row['count'];
-        // }
-
-        $today = date('Y-m-d');
-
-        // $loan_status_data = $this->db
-        //     ->select("
-        //     CASE 
-        //         WHEN l.added_amt != 0 AND l.complete_date IS NOT NULL THEN 'completed'
-        //         ELSE COALESCE(l.status, 'active')
-        //     END as status,
-        // ")
-        //     ->from('tbl_loan l')
-        //     ->join('tbl_client c', 'l.cl_id = c.id')
-        //     ->group_by('status')
-        //     ->get()
-        //     ->result_array();
-
-        // $data['loan_status_counts'] = [];
-        // foreach ($loan_status_data as $row) {
-        //     $data['loan_status_counts'][$row['status']] = $row['count'];
-        // }
-
+        // for loan statuses statistics (completed and ongoing loans)
         $loan_status_data = $this->db
             ->select("
                 CASE 
@@ -488,7 +416,7 @@ class View_ui_cont extends CI_Controller
             $data['loan_status_counts'][$row['status']] = $row['count'];
         }
 
-        // Get overdue clients with full_name
+        // Get overdue clients with full_name and count of overdue loans
         $data['overdue_clients'] = $this->db
             ->select("c.full_name, COUNT(*) as overdue_loans")
             ->from('tbl_loan l')
@@ -861,72 +789,6 @@ class View_ui_cont extends CI_Controller
         echo json_encode($response);
     }
 
-    // public function get_loan_filter_data()
-    // {
-    //     $selected_date = $this->input->get('selected_date');
-    //     $range_type = $this->input->get('range_type');
-
-    //     if (!$selected_date) {
-    //         $selected_date = date('Y-m-d');
-    //     }
-
-    //     if (!$range_type) {
-    //         $range_type = 'day';
-    //     }
-
-    //     // Calculate start and end dates based on range type
-    //     switch ($range_type) {
-    //         case 'day':
-    //             $start_date = $selected_date;
-    //             $end_date = $selected_date;
-    //             break;
-    //         case 'week':
-    //             $start_date = date('Y-m-d', strtotime('monday this week', strtotime($selected_date)));
-    //             $end_date = date('Y-m-d', strtotime('sunday this week', strtotime($selected_date)));
-    //             break;
-    //         case 'month':
-    //             $start_date = date('Y-m-01', strtotime($selected_date));
-    //             $end_date = date('Y-m-t', strtotime($selected_date));
-    //             break;
-    //         default:
-    //             $start_date = $selected_date;
-    //             $end_date = $selected_date;
-    //     }
-
-    //     // Get total payments for the date range
-    //     $this->db->select_sum('capital_amt')
-    //         ->from('tbl_loan')
-    //         ->where('start_date >=', $start_date)
-    //         ->where('start_date <=', $end_date);
-
-    //     $query = $this->db->get();
-    //     $range_total = $query->row()->capital_amt ?: 0;
-
-    //     // Calculate days count
-    //     $days = (strtotime($end_date) - strtotime($start_date)) / (60 * 60 * 24) + 1;
-
-    //     // Prepare response
-    //     $response = [
-    //         'success' => true,
-    //         'data' => [
-    //             'range_total' => $range_total,
-    //             'range_total_formatted' => '₱' . number_format($range_total, 2),
-    //             'start_date' => $start_date,
-    //             'end_date' => $end_date,
-    //             'start_date_display' => date('M j, Y', strtotime($start_date)),
-    //             'end_date_display' => date('M j, Y', strtotime($end_date)),
-    //             'selected_date' => $selected_date,
-    //             'range_type' => $range_type,
-    //             'is_single_day' => ($range_type == 'day'),
-    //             'days_count' => $days,
-    //             'is_today' => ($range_type == 'day' && $selected_date == date('Y-m-d'))
-    //         ]
-    //     ];
-
-    //     header('Content-Type: application/json');
-    //     echo json_encode($response);
-    // }
-
     public function get_loan_filter_data()
     {
         $selected_date = $this->input->get('selected_date');
@@ -1172,8 +1034,7 @@ class View_ui_cont extends CI_Controller
         $this->load->view('history');
         $this->load->view('layouts/footer');
     }
-
-    // -------------------------e delete ra og mo bayad na--------------------    
+    
     public function maintenance()
     {
         $this->load->view('maintenance');
@@ -1182,6 +1043,5 @@ class View_ui_cont extends CI_Controller
     {
         $this->load->view('subscription');
     }
-    // -------------------------e delete ra og mo bayad na--------------------
 
 }
