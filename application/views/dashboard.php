@@ -453,7 +453,7 @@
                                     Overdue Loans
                                 </div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                    <?php echo $loan_status_counts['overdue'] ?? 0; ?>
+                                    <?php echo $overdue_loans_total ?? 0; ?>
                                 </div>
                                 <div class="mt-2">
                                     <span class="badge badge-danger text-danger">Attention Needed</span>

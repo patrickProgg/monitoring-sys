@@ -464,7 +464,7 @@ class View_ui_cont extends CI_Controller
 
         // Get overdue clients with full_name
         $data['overdue_clients'] = $this->db
-            ->select("c.full_name")
+            ->select("c.full_name, COUNT(*) as overdue_loans")
             ->from('tbl_loan l')
             ->join('tbl_client c', 'l.cl_id = c.id')
             ->where('l.due_date <', $today)
@@ -473,6 +473,7 @@ class View_ui_cont extends CI_Controller
             ->get()
             ->result_array();
 
+        $data['overdue_loans_total'] = array_sum(array_column($data['overdue_clients'], 'overdue_loans'));
         // ========== END LOAN STATISTICS ==========
 
         // Load views
