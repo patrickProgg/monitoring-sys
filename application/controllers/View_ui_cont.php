@@ -94,6 +94,16 @@ class View_ui_cont extends CI_Controller
         $data['total_interest'] = $result->total_interest ?? 0;
         $data['total_amt'] = $result->total_amt ?? 0;
 
+        $data['active_capital'] = $this->db
+            ->select("SUM(capital_amt) AS active_capital")
+            ->from('tbl_loan')
+            ->where('status', 'ongoing')         
+            ->get()
+            ->row()
+            ->capital_amt ?: 0;
+
+        $data['active_capital'] = $active->active_capital ?? 0;
+
         $data['total_loan_amt'] = $this->db
             ->select_sum('tbl_loan.total_amt')
             ->from('tbl_loan')
