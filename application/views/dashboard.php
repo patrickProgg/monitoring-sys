@@ -163,8 +163,8 @@
 <?php extract($data ?? [], EXTR_SKIP); ?>
 
 <div class="row px-3 pt-3" style="padding-top:10px">
-    <ul class="box-info">
 
+    <ul class="box-info">
         <a href="<?= base_url(); ?>client" style="text-decoration: none; color: inherit;">
             <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
                 <!-- <i class='bx bx-group' style="background: rgba(255, 99, 132, 0.2); color: rgba(255, 99, 132, 1);"></i> -->
@@ -174,18 +174,7 @@
                 </span>
             </li>
         </a>
-
-        <!-- background: linear-gradient(135deg, var(--light-blue), #ffffff); -->
-
-        <!-- <a href="<?= base_url(); ?>masterfile" style="text-decoration: none; color: inherit;"> -->
-        <!-- <li style="border-bottom: 2px solid rgb(235, 103, 206);">
-            <i class='bx bx-dollar-circle'
-                style="background: rgba(255, 159, 64, 0.2); color: rgba(255, 159, 64, 1);"></i>
-            <span class="text">
-                <h3>₱<?= number_format($total_capital_loan_amt, 2) ?></h3>
-                <p style="color:rgba(255, 159, 64, 1)">Total Released</p>
-            </span>
-        </li> -->
+       
         <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
             <!-- <i class='bx bx-dollar-circle' style="background: rgba(255, 159, 64, 0.2); color: rgba(255, 159, 64, 1);"></i> -->
             <span class="text">
@@ -279,7 +268,9 @@
                 </span>
             </li>
         </a>
+    </ul>
 
+    <ul class="box-info">
         <!-- pull out running total -->
         <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
             <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
