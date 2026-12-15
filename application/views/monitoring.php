@@ -50,73 +50,6 @@
         color: white;
     }
 
-    #monitoringToolbar {
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    #monitoringToolbar .btn {
-        min-height: 36px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 7px 12px;
-        border-radius: 7px;
-        font-size: .82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        box-shadow: none;
-    }
-
-    #monitoringToolbar .toolbar-primary {
-        color: #fff;
-        background: #245b87;
-        border: 1px solid #245b87;
-    }
-
-    #monitoringToolbar .toolbar-primary:hover {
-        background: #1c496d;
-        border-color: #1c496d;
-    }
-
-    #monitoringToolbar .toolbar-secondary {
-        color: #42566a;
-        background: #fff;
-        border: 1px solid #d5dee7;
-    }
-
-    #monitoringToolbar .toolbar-secondary:hover {
-        color: #18324b;
-        background: #f2f5f8;
-        border-color: #c6d1dc;
-    }
-
-    #monitoringToolbar .toolbar-alert {
-        color: #a43d46;
-        background: #fff;
-        border: 1px solid #e6c7ca;
-    }
-
-    #monitoringToolbar .toolbar-alert:hover {
-        color: #8e3039;
-        background: #fbf2f3;
-        border-color: #dbaeb3;
-    }
-
-    #monitoringToolbar #selected_date {
-        height: 36px !important;
-        border-color: #d5dee7 !important;
-        border-radius: 7px !important;
-        font-size: .86rem;
-    }
-
-    @media (max-width: 767.98px) {
-        #monitoringToolbar > .d-flex {
-            flex-wrap: wrap;
-        }
-    }
-
     /* Summary display */
     .bg-light {
         background-color: #f8f9fa !important;
@@ -128,21 +61,21 @@
         <div class="table-data">
             <div class="order pt-2" style="background-color:transparent">
                 <div class="row align-items-end mb-3">
-                    <div id="monitoringToolbar" class="col-auto me-3 d-flex justify-content-between align-items-center w-100">
+                    <div class="col-auto me-3 d-flex justify-content-between align-items-center w-100">
                         <div class="d-flex gap-2">
-                            <button class="btn toolbar-primary" data-bs-toggle="modal" data-bs-target="#addLoaner">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addLoaner">
                                 <i class="fas fa-user-plus me-1"></i> Add New
                             </button>
-                            <button class="btn toolbar-secondary" id="generate_daily">
+                            <button class="btn btn-success" id="generate_daily">
                                 <i class="fas fa-download me-1"></i> Daily Report
                             </button>
-                            <button class="btn toolbar-secondary" id="generate_weekly">
+                            <button class="btn btn-secondary" id="generate_weekly">
                                 <i class="fas fa-download me-1"></i> Weekly Report
                             </button>
-                            <button class="btn toolbar-secondary" id="generate_monthly">
+                            <button class="btn btn-warning" id="generate_monthly">
                                 <i class="fas fa-download me-1"></i> Monthly Report
                             </button>
-                            <button class="btn toolbar-primary" id="bulk_payment">
+                            <button class="btn btn-info" id="bulk_payment">
                                 <i class="fas fa-credit-card me-1"></i> Bulk Payment
                             </button>
 
@@ -152,7 +85,7 @@
                                 value="<?= date('Y-m-d') ?>">
                         </div>
 
-                        <button class="btn toolbar-alert" id="variance_tracking">
+                        <button class="btn btn-danger" id="variance_tracking">
                             <i class="fas fa-balance-scale me-1"></i> Variance Tracking
                         </button>
                     </div>
