@@ -105,45 +105,30 @@ class View_ui_cont extends CI_Controller
             ->row()
             ->capital_amt ?: 0;
 
-        $data['total_payment'] = $this->db
-            ->select("
-                SUM(
-                    COALESCE(
-                        (SELECT SUM(p.amt) 
-                        FROM tbl_payment p 
-                        WHERE p.loan_id = tbl_loan.id 
-                        AND p.payment_for BETWEEN DATE_ADD(tbl_loan.start_date, INTERVAL 1 DAY) AND tbl_loan.due_date),
-                        0
-                    )
-                ) AS total_payment
-            ", FALSE)
-            ->from('tbl_loan')
-            ->get()
-            ->row()
-            ->total_payment ?? 0;
-
-        $data['total_receivables'] = $this->db
-            ->select("
-                SUM(remaining_balance) AS total_receivables
-            ", false)
-            ->from("(
-                SELECT 
-                    l.id,
-                    l.total_amt - COALESCE(
-                        (SELECT SUM(p2.amt) FROM tbl_payment p2 
-                        WHERE p2.loan_id = l.id 
-                        AND p2.payment_for BETWEEN DATE_ADD(l.start_date, INTERVAL 1 DAY) AND l.due_date),
-                        0
-                    ) AS remaining_balance
-                FROM 
-                    tbl_loan l
-                WHERE 
-                    l.status = 'ongoing'
-            ) AS subquery")
-            ->where('remaining_balance > 0', NULL, false)
-            ->get()
-            ->row()
-            ->total_receivables ?? 0;
+        // Aggregate qualifying payments once, then reuse that result for both
+        // dashboard totals instead of running a correlated SUM for every loan.
+        $payment_totals_sql = "
+            SELECT p.loan_id, SUM(p.amt) AS total_paid
+            FROM tbl_payment p
+            INNER JOIN tbl_loan payment_loan ON payment_loan.id = p.loan_id
+            WHERE p.payment_for BETWEEN DATE_ADD(payment_loan.start_date, INTERVAL 1 DAY)
+                AND payment_loan.due_date
+            GROUP BY p.loan_id
+        ";
+        $payment_summary = $this->db->query("
+            SELECT
+                COALESCE(SUM(COALESCE(p.total_paid, 0)), 0) AS total_payment,
+                COALESCE(SUM(CASE
+                    WHEN l.status = 'ongoing'
+                        AND l.total_amt - COALESCE(p.total_paid, 0) > 0
+                    THEN l.total_amt - COALESCE(p.total_paid, 0)
+                    ELSE 0
+                END), 0) AS total_receivables
+            FROM tbl_loan l
+            LEFT JOIN ($payment_totals_sql) p ON p.loan_id = l.id
+        ")->row();
+        $data['total_payment'] = $payment_summary->total_payment ?? 0;
+        $data['total_receivables'] = $payment_summary->total_receivables ?? 0;
 
         $data['total_added_loan_amt'] = $this->db
             ->select_sum('tbl_loan.added_amt')
@@ -153,15 +138,8 @@ class View_ui_cont extends CI_Controller
             ->row()
             ->added_amt ?: 0;
 
-        $data['total_loan_payment'] = $this->db
-            ->select_sum('tbl_payment.amt')
-            ->join('tbl_loan', 'tbl_loan.id = tbl_payment.loan_id')
-            ->join('tbl_client', 'tbl_client.id = tbl_loan.cl_id')
-            // ->where('tbl_client.status !=', '1')
-            ->where("tbl_payment.payment_for BETWEEN DATE_ADD(tbl_loan.start_date, INTERVAL 1 DAY) AND tbl_loan.due_date", NULL, FALSE)
-            ->get('tbl_payment')
-            ->row()
-            ->amt ?? 0;
+        // This was the same qualifying payment sum as total_payment above.
+        $data['total_loan_payment'] = $data['total_payment'];
 
         $data['total_pull_out'] = $this->db
             ->select_sum('total_pull_out')
@@ -191,17 +169,14 @@ class View_ui_cont extends CI_Controller
         $data['christmas'] = $result->christmas ?? 0;
         $data['pull_out_bal'] = $result->pull_out_bal ?? 0;
 
-        // In your controller, after fetching the data:
+        // Aggregate qualifying payments by loan once for the payor ranking.
         $payment_subquery = "
-            (SELECT loan_id, SUM(amt) AS total_paid
-            FROM tbl_payment 
-            WHERE payment_for BETWEEN DATE_ADD(
-                (SELECT start_date FROM tbl_loan WHERE id = tbl_payment.loan_id), 
-                INTERVAL 1 DAY
-            ) AND (
-                SELECT due_date FROM tbl_loan WHERE id = tbl_payment.loan_id
-            )
-            GROUP BY loan_id) p
+            (SELECT payment.loan_id, SUM(payment.amt) AS total_paid
+            FROM tbl_payment payment
+            INNER JOIN tbl_loan payment_loan ON payment_loan.id = payment.loan_id
+            WHERE payment.payment_for BETWEEN DATE_ADD(payment_loan.start_date, INTERVAL 1 DAY)
+                AND payment_loan.due_date
+            GROUP BY payment.loan_id) p
         ";
 
         $this->db->select("
@@ -271,10 +246,8 @@ class View_ui_cont extends CI_Controller
         $this->db->select_sum('p.amt', 'total_payments')
             ->from('tbl_payment p')
             ->join('tbl_loan l', 'l.id = p.loan_id', 'left')
-            ->join('tbl_client c', 'c.id = l.cl_id', 'left')
-            // ->where('c.status !=', '1')
-            ->where('DATE(p.payment_for) >=', $start_date)
-            ->where('DATE(p.payment_for) <=', $end_date)
+            ->where('p.payment_for >=', $start_date . ' 00:00:00')
+            ->where('p.payment_for <', date('Y-m-d', strtotime($end_date . ' +1 day')) . ' 00:00:00')
             ->where("p.payment_for BETWEEN DATE_ADD(l.start_date, INTERVAL 1 DAY) AND l.due_date", NULL, FALSE);
 
         $query = $this->db->get();
@@ -294,9 +267,8 @@ class View_ui_cont extends CI_Controller
         $this->db->select("MONTH(a.payment_for) as month, SUM(a.amt) as total")
             ->from('tbl_payment as a')
             ->join('tbl_loan as b', 'b.id = a.loan_id', 'left')
-            ->join('tbl_client as c', 'c.id = b.cl_id', 'left')
-            // ->where('c.status !=', '1')
-            ->where('YEAR(a.payment_for)', $current_year)
+            ->where('a.payment_for >=', $current_year . '-01-01 00:00:00')
+            ->where('a.payment_for <', ($current_year + 1) . '-01-01 00:00:00')
             ->where("a.payment_for BETWEEN DATE_ADD(b.start_date, INTERVAL 1 DAY) AND b.due_date", NULL, FALSE)
             ->group_by('MONTH(a.payment_for)')
             ->order_by('MONTH(a.payment_for)');
@@ -314,17 +286,8 @@ class View_ui_cont extends CI_Controller
             $year_total += floatval($row['total']);
         }
 
-        // NEW: Get total amount for the current year
-        $this->db->select_sum('a.amt')
-            ->from('tbl_payment as a')
-            ->join('tbl_loan as b', 'b.id = a.loan_id', 'left')
-            ->join('tbl_client as c', 'c.id = b.cl_id', 'left')
-            // ->where('c.status !=', '1')
-            ->where("a.payment_for BETWEEN DATE_ADD(b.start_date, INTERVAL 1 DAY) AND b.due_date", NULL, FALSE)
-            ->where('YEAR(a.payment_for)', $current_year);
-
-        $year_total_query = $this->db->get();
-        $data['year_total_payment'] = $year_total_query->row()->amt ?: 0;
+        // The monthly aggregates already cover the full year.
+        $data['year_total_payment'] = $year_total;
 
         // Convert to simple array for JavaScript
         $data['monthly_payments'] = array_values($monthly_totals);
@@ -404,7 +367,8 @@ class View_ui_cont extends CI_Controller
         $today = date('Y-m-d');
         $this->db->select_sum('amt')
             ->from('tbl_payment')
-            ->where('DATE(payment_for)', $today);
+            ->where('payment_for >=', $today . ' 00:00:00')
+            ->where('payment_for <', date('Y-m-d', strtotime($today . ' +1 day')) . ' 00:00:00');
         $today_query = $this->db->get();
         $data['today_payments'] = $today_query->row()->amt ?: 0;
 
