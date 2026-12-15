@@ -153,6 +153,26 @@
         border-color: #4e73df;
         box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
     }
+
+    .overdue-card {
+        position: relative;
+        overflow: visible;
+        z-index: 2;
+    }
+
+    #overdueList {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        width: 100%;
+        max-height: 240px;
+        overflow-y: auto;
+        margin-top: 0 !important;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+        z-index: 20;
+    }
 </style>
 <div id="seasonal-banner" class="seasonal-banner mt-3" role="status" aria-live="polite" hidden>
     <div class="seasonal-banner-copy">
@@ -435,7 +455,7 @@
             </div>
 
             <div class="col-md-12 d-flex mt-3">
-                <div class="card border-left-warning shadow h-100 w-100 position-relative">
+                <div class="card border-left-warning shadow h-100 w-100 overdue-card">
                     <div class="card-body py-2 d-flex flex-column justify-content-between">
                         <div class="row no-gutters align-items-center flex-grow-1">
                             <div class="col mr-2">
@@ -453,32 +473,30 @@
                                         <i class="fas fa-users"></i> View
                                     </button>
                                 </div>
+                                <!-- Hidden list of overdue clients -->
+                                <div id="overdueList" style="display: none;">
+                                    <?php if (!empty($overdue_clients)): ?>
+                                        <?php
+                                        $names = array_column($overdue_clients, 'full_name');
+                                        $unique_names = array_unique($names);
+                                        ?>
+                                        <ul class="list-group">
+                                            <?php foreach ($unique_names as $name): ?>
+                                                <li class="list-group-item list-group-item-danger py-1">
+                                                    <i class="fas fa-user text-danger"></i>
+                                                    <?php echo $name; ?>
+                                                </li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    <?php else: ?>
+                                        <p class="text-success">✅ No overdue clients</p>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                             <div class="col-auto">
                                 <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Overlay list: placed OUTSIDE card-body so it doesn't stretch the card -->
-                    <div id="overdueList" style="display: none; position: absolute; top: 100%; left: 0; right: 0;
-                    z-index: 1050; margin-top: 6px;">
-                        <?php if (!empty($overdue_clients)): ?>
-                            <?php
-                            $names = array_column($overdue_clients, 'full_name');
-                            $unique_names = array_unique($names);
-                            ?>
-                            <ul class="list-group shadow-sm">
-                                <?php foreach ($unique_names as $name): ?>
-                                    <li class="list-group-item list-group-item-danger py-1">
-                                        <i class="fas fa-user text-danger"></i>
-                                        <?php echo $name; ?>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                        <?php else: ?>
-                            <div class="alert alert-success py-1 mb-0">✅ No overdue clients</div>
-                        <?php endif; ?>
                     </div>
                 </div>
             </div>
