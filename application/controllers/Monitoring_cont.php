@@ -158,8 +158,6 @@ class Monitoring_cont extends CI_Controller
             $this->db->group_start()
                 ->like('a.full_name', $searchValue)
                 ->or_like('a.address', $searchValue)
-                ->or_like('a.contact_no_1', $searchValue)
-                ->or_like('a.contact_no_2', $searchValue)
                 ->or_like('a.date_added', $searchValue)
                 ->or_like('a.acc_no', $searchValue)
                 ->group_end();
@@ -177,12 +175,6 @@ class Monitoring_cont extends CI_Controller
             a.contact_no_2,
             CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
             COUNT(DISTINCT CASE WHEN b.status = "completed" THEN b.id END) AS loan_count,
-            COALESCE(SUM(
-                CASE 
-                    WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
-                    ELSE b.capital_amt
-                END
-            ), 0) AS total_loan_amount,
             MAX(CASE WHEN b.status = "ongoing" THEN b.due_date END) AS latest_due_date,
             (
                 SELECT b2.capital_amt FROM tbl_loan b2
@@ -205,8 +197,6 @@ class Monitoring_cont extends CI_Controller
             $this->db->group_start()
                 ->like('a.full_name', $searchValue)
                 ->or_like('a.address', $searchValue)
-                ->or_like('a.contact_no_1', $searchValue)
-                ->or_like('a.contact_no_2', $searchValue)
                 ->or_like('a.date_added', $searchValue)
                 ->or_like('a.acc_no', $searchValue)
                 ->group_end();
