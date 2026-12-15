@@ -925,6 +925,8 @@
             min-height: 50px;
             flex-wrap: nowrap;
             align-items: center;
+            background: #18324b !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, .18) !important;
         }
 
         #main-navbar > *,
@@ -944,6 +946,26 @@
             white-space: nowrap;
             padding-top: 8px;
             padding-bottom: 8px;
+            color: #e8eef5 !important;
+            transition: background-color .18s ease, color .18s ease;
+        }
+
+        #main-navbar .nav-link:hover {
+            color: #fff !important;
+            background-color: rgba(255, 255, 255, .08);
+        }
+
+        #main-navbar .nav-link.active-nav {
+            color: #fff !important;
+            border-bottom: 3px solid #72b7e8 !important;
+        }
+
+        #main-navbar #logout-link {
+            color: #ffd0d0 !important;
+        }
+
+        #main-navbar #logout-link:hover {
+            color: #fff !important;
         }
 
         #main-navbar .nav-link i {
@@ -983,7 +1005,7 @@
     <canvas id="cursor-trail"></canvas>
 
     <!-- Navbar Start -->
-    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-dark shadow-sm px-0" style="height: 50px; background-size: cover; background-position: center; background-repeat: no-repeat; background-image: linear-gradient(rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.7)), url('<?php echo base_url("assets/images/blue.png"); ?>'); width: 100%; position:
+    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-dark shadow-sm px-0" style="height: 50px; width: 100%; position:
         fixed; top: 0; width: 100%; z-index: 1050; padding:0">
         <!-- <nav class="navbar navbar-expand-lg navbar-dark shadow-sm px-0"
         style="height: 50px; background-color: #87CEEB; width: 100%; position: fixed; top: 0; z-index: 1050; padding: 0"> -->
