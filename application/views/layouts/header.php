@@ -915,6 +915,56 @@
             stroke-width: 2.8px !important;
             stroke: rgba(255, 255, 255, 1) !important;
         }
+
+        #main-navbar {
+            height: 50px;
+            min-height: 50px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        #main-navbar > *,
+        #main-navbar .navbar-nav,
+        #main-navbar .nav-item,
+        #main-navbar .nav-link {
+            flex-shrink: 0;
+        }
+
+        #main-navbar .navbar-nav {
+            flex-wrap: nowrap;
+        }
+
+        #main-navbar .nav-link {
+            white-space: nowrap;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        #main-navbar .nav-link i {
+            flex: 0 0 auto;
+            line-height: 1;
+        }
+
+        @media (max-width: 1200px) {
+            #main-navbar .navbar-brand {
+                margin-left: 16px !important;
+            }
+
+            #main-navbar .navbar-nav[style*="margin-right"] {
+                margin-right: 16px !important;
+            }
+        }
+
+        @media (max-width: 1050px) {
+            #main-navbar .menu-label,
+            #main-navbar #snow-text {
+                display: none;
+            }
+
+            #main-navbar .navbar-nav[style*="column-gap"] {
+                column-gap: 8px !important;
+            }
+        }
     </style>
 
 </head>
@@ -927,7 +977,7 @@
     <canvas id="cursor-trail"></canvas>
 
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm px-0" style="height: 50px; background-size: cover; background-position: center; background-repeat: no-repeat; background-image: linear-gradient(rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.7)), url('<?php echo base_url("assets/images/blue.png"); ?>'); width: 100%; position:
+    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-dark shadow-sm px-0" style="height: 50px; background-size: cover; background-position: center; background-repeat: no-repeat; background-image: linear-gradient(rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.7)), url('<?php echo base_url("assets/images/blue.png"); ?>'); width: 100%; position:
         fixed; top: 0; width: 100%; z-index: 1050; padding:0">
         <!-- <nav class="navbar navbar-expand-lg navbar-dark shadow-sm px-0"
         style="height: 50px; background-color: #87CEEB; width: 100%; position: fixed; top: 0; z-index: 1050; padding: 0"> -->
