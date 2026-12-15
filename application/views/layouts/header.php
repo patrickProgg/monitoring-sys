@@ -931,7 +931,9 @@
         }
 
         #main-navbar .navbar-nav {
+            flex-direction: row;
             flex-wrap: nowrap;
+            align-items: center;
         }
 
         #main-navbar .nav-link {
