@@ -443,7 +443,7 @@
                                     Overdue Loans
                                 </div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                                <?php echo $overdue_loans_total ?? 0; ?>
+                                    <?php echo $overdue_loans_total ?? 0; ?>
                                 </div>
                                 <div class="mt-2">
                                     <span class="badge badge-danger text-danger">Attention Needed</span>
@@ -463,22 +463,22 @@
                     <!-- Overlay list: placed OUTSIDE card-body so it doesn't stretch the card -->
                     <div id="overdueList" style="display: none; position: absolute; top: 100%; left: 0; right: 0;
                     z-index: 1050; margin-top: 6px;">
-                                    <?php if (!empty($overdue_clients)): ?>
-                                        <?php
-                                        $names = array_column($overdue_clients, 'full_name');
-                                        $unique_names = array_unique($names);
-                                        ?>
+                        <?php if (!empty($overdue_clients)): ?>
+                            <?php
+                            $names = array_column($overdue_clients, 'full_name');
+                            $unique_names = array_unique($names);
+                            ?>
                             <ul class="list-group shadow-sm">
-                                            <?php foreach ($unique_names as $name): ?>
+                                <?php foreach ($unique_names as $name): ?>
                                     <li class="list-group-item list-group-item-danger py-1">
                                         <i class="fas fa-user text-danger"></i>
-                                                    <?php echo $name; ?>
+                                        <?php echo $name; ?>
                                     </li>
-                                            <?php endforeach; ?>
+                                <?php endforeach; ?>
                             </ul>
-                                    <?php else: ?>
+                        <?php else: ?>
                             <div class="alert alert-success py-1 mb-0">✅ No overdue clients</div>
-                                    <?php endif; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
