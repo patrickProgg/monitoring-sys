@@ -973,36 +973,6 @@
             line-height: 1;
         }
 
-        #content main .table {
-            color: #344454;
-            border-color: #e7ecf1;
-        }
-
-        #content main .table thead th {
-            background: #f3f6fa !important;
-            color: #35485a;
-            border-bottom: 1px solid #dfe6ed;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: .025em;
-            vertical-align: middle;
-        }
-
-        #content main .table tbody td {
-            color: #344454;
-            vertical-align: middle;
-        }
-
-        #content main .table-hover tbody tr:hover > * {
-            background-color: #f7f9fc;
-        }
-
-        #content main .form-control:focus,
-        #content main .form-select:focus {
-            border-color: #4c86b3;
-            box-shadow: 0 0 0 .2rem rgba(76, 134, 179, .18);
-        }
-
         @media (max-width: 1200px) {
             #main-navbar .navbar-brand {
                 margin-left: 16px !important;

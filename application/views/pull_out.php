@@ -48,14 +48,14 @@
     /* Input focus effects */
     .form-control:focus,
     .form-select:focus {
-        border-color: #4c86b3;
-        box-shadow: 0 0 0 0.2rem rgba(76, 134, 179, 0.18);
+        border-color: #f5576c;
+        box-shadow: 0 0 0 0.2rem rgba(245, 87, 108, 0.25);
     }
 
     /* Quick amount buttons hover */
     .quick-amount:hover {
-        background-color: #245b87;
-        border-color: #245b87;
+        background-color: #f5576c;
+        border-color: #f5576c;
         color: white;
     }
 
