@@ -451,7 +451,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: blur(1.5px);
+            /* filter: blur(1.5px); */
             transform: scale(1.08);
         }
         .seasonal-banner-title { display: block; font-weight: 700; font-size: 16px; }
