@@ -559,7 +559,7 @@
                     <div class="col-md-4">
                         <div class="card bg-light">
                             <div class="card-body">
-                                <h5 class="card-title text-center mb-4">💰 Year
+                                <h5 class="card-title text-center mb-4">Year
                                     <?php echo $current_year; ?> Summary
                                 </h5>
 
@@ -663,7 +663,7 @@
                     <div class="col-md-4">
                         <div class="card bg-light">
                             <div class="card-body">
-                                <h5 class="card-title text-center mb-3">📊 Performance Metrics</h5>
+                                <h5 class="card-title text-center mb-3">Performance Metrics</h5>
 
                                 <div class="list-group">
                                     <?php if (!empty($good_payors)): ?>
@@ -974,7 +974,7 @@
             const minMonthName = months[minMonthIndex];
 
             // Update summary card
-            $('.card-title.text-center').text('💰 Year ' + year + ' Summary');
+            $('.card-title.text-center').text('Year ' + year + ' Summary');
             $('.total-collection').text('₱ ' + Number(total).toLocaleString('en-US', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
@@ -1179,11 +1179,11 @@
                                     size: 12,
                                     weight: 'bold'
                                 },
-                                callback: function (value, index) {
-                                    const rank = index + 1;
-                                    const rankIcon = rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : '';
-                                    return rankIcon + this.getLabelForValue(value);
-                                }
+                                // callback: function (value, index) {
+                                //     const rank = index + 1;
+                                //     const rankIcon = rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : '';
+                                //     return rankIcon + this.getLabelForValue(value);
+                                // }
                             }
                         }
                     },
