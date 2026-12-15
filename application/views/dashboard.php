@@ -154,6 +154,16 @@
         box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
     }
 </style>
+<div id="seasonal-banner" class="seasonal-banner" role="status" aria-live="polite" hidden>
+    <div class="seasonal-banner-copy">
+        <span id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true"></span>
+        <div>
+            <span id="seasonal-banner-title" class="seasonal-banner-title"></span>
+            <span id="seasonal-banner-date" class="seasonal-banner-date"></span>
+        </div>
+    </div>
+    <span id="seasonal-banner-countdown" class="seasonal-banner-countdown"></span>
+</div>
 <?php if (!empty($show_greeting)): ?>
     <div id="greeting-toast" class="alert alert-primary" style="transition: opacity 1s;">
         <h4><?= $greeting ?></h4>

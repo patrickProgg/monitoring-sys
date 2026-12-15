@@ -393,6 +393,90 @@
             filter: drop-shadow(0 0 2px rgba(0, 100, 255, 0.4));
         }
 
+        body.seasonal-halloween .snowflake {
+            color: rgba(242, 218, 255, 0.9);
+            filter: drop-shadow(0 0 7px rgba(179, 92, 255, 0.8));
+            animation-name: ghostFall;
+        }
+
+        body.seasonal-christmas .snowflake {
+            color: rgba(255, 255, 255, 0.95);
+            filter: drop-shadow(0 0 5px rgba(132, 216, 255, 0.9));
+        }
+
+        @keyframes ghostFall {
+            0% { transform: translateY(-50px) translateX(0) rotate(-8deg); }
+            25% { transform: translateY(25vh) translateX(25px) rotate(8deg); }
+            50% { transform: translateY(50vh) translateX(-20px) rotate(-8deg); }
+            75% { transform: translateY(75vh) translateX(20px) rotate(8deg); }
+            100% { transform: translateY(110vh) translateX(-10px) rotate(-8deg); }
+        }
+
+        body.seasonal-halloween .btn.christmas-effects::before {
+            background:
+                radial-gradient(circle at 14% 100%, rgba(255, 155, 66, .9) 0 3px, transparent 5px),
+                radial-gradient(circle at 45% 100%, rgba(200, 128, 255, .9) 0 3px, transparent 5px),
+                radial-gradient(circle at 78% 100%, rgba(255, 155, 66, .9) 0 3px, transparent 5px);
+            box-shadow: inset 0 0 7px rgba(193, 125, 255, .5);
+        }
+
+        .seasonal-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 66px 24px 10px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(22, 30, 54, .14);
+        }
+
+        .seasonal-banner[hidden] { display: none !important; }
+        .seasonal-banner-copy { display: flex; align-items: center; gap: 14px; }
+        .seasonal-banner-icon { font-size: 30px; line-height: 1; }
+        .seasonal-banner-title { display: block; font-weight: 700; font-size: 16px; }
+        .seasonal-banner-date { display: block; opacity: .88; font-size: 12px; margin-top: 2px; }
+        .seasonal-banner-countdown { font-size: 12px; font-weight: 600; text-align: right; }
+
+        body.seasonal-christmas .seasonal-banner {
+            background: linear-gradient(115deg, #123d34, #1d7254 58%, #9a2638);
+        }
+
+        body.seasonal-halloween .seasonal-banner {
+            background: linear-gradient(115deg, #24143f, #54247d 58%, #bd5a25);
+        }
+
+        body.dashboard-page.seasonal-christmas .box-info li {
+            border-bottom-color: #2f966e !important;
+            background: linear-gradient(145deg, #fff 65%, #f0faf4);
+        }
+
+        body.dashboard-page.seasonal-halloween .box-info li {
+            border-bottom-color: #8d4bc2 !important;
+            background: linear-gradient(145deg, #fff 65%, #f7f0fc);
+        }
+
+        body.dashboard-page.seasonal-christmas .card-header {
+            background: linear-gradient(115deg, #174d3c, #28845f);
+            color: #fff;
+        }
+
+        body.dashboard-page.seasonal-halloween .card-header {
+            background: linear-gradient(115deg, #382054, #70419a);
+            color: #fff;
+        }
+
+        @media (max-width: 576px) {
+            .seasonal-banner { margin-left: 12px; margin-right: 12px; padding: 12px 14px; }
+            .seasonal-banner-countdown { max-width: 115px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.seasonal-halloween .snowflake,
+            body.seasonal-christmas .snowflake { animation-duration: 24s !important; }
+        }
+
         @keyframes fall {
             0% {
                 transform: translateY(-50px) translateX(0) rotate(0deg);
@@ -794,7 +878,7 @@
 
 </head>
 
-<body>
+    <body class="<?= ($this->router->fetch_class() === 'View_ui_cont' && in_array($this->router->fetch_method(), ['dashboard', 'index'], true)) ? 'dashboard-page' : '' ?>">
     <div id="ice-overlay"></div>
     <div id="frost-glass"></div>
     <div id="snow"></div>
@@ -922,165 +1006,119 @@
             });
         });
 
-        function toggleSnow() {
+        let currentSeasonalMode = 'none';
 
-            const snow =
-                document.getElementById('snow');
+        function getSeasonalMode(date) {
+            const month = date.getMonth();
+            const day = date.getDate();
 
-            const text =
-                document.getElementById('snow-text');
-
-            const toggle =
-                document.getElementById('snow-switch');
-
-            const cursorDust =
-                document.getElementById('cursor-dust');
-
-            const cursorTrail =
-                document.getElementById('cursor-trail');
-
-
-            if (toggle.checked) {
-
-                // =========================
-                // EFFECTS ON
-                // =========================
-
-                snow.style.display = 'block';
-
-                cursorDust.style.display = 'block';
-
-                cursorTrail.style.display = 'block';
-
-                applyChristmasButtonEffects(true);
-
-                text.textContent =
-                    'Effects: ON';
-
-                localStorage.setItem(
-                    'snowEnabled',
-                    'true'
-                );
-
-
-                // Start 5 second idle timer
-                startIdleEffects();
-
-
-            } else {
-
-                // =========================
-                // EFFECTS OFF
-                // =========================
-
-                snow.style.display = 'none';
-
-                cursorDust.style.display = 'none';
-
-                cursorTrail.style.display = 'none';
-
-                applyChristmasButtonEffects(false);
-
-                text.textContent =
-                    'Effects: OFF';
-
-                localStorage.setItem(
-                    'snowEnabled',
-                    'false'
-                );
-
-
-                // EVERYTHING OFF
-                stopIdleEffects();
-            }
+            // Start the Halloween theme 15 days before November 1.
+            if (month === 9 && day >= 17) return 'halloween';
+            if (month === 11 && day >= 1 && day <= 25) return 'christmas';
+            return 'none';
         }
 
-        document.addEventListener(
-            'DOMContentLoaded',
-            function () {
+        function getSeasonalOverride() {
+            const saved = localStorage.getItem('seasonalEffectsOverride');
+            if (!saved) return null;
 
-                const snow =
-                    document.getElementById('snow');
+            const [savedMode, savedValue] = saved.split(':');
+            return savedMode === currentSeasonalMode ? savedValue === 'true' : null;
+        }
 
-                const text =
-                    document.getElementById('snow-text');
+        function updateSeasonalMode(date) {
+            currentSeasonalMode = getSeasonalMode(date);
+            document.body.classList.remove('seasonal-halloween', 'seasonal-christmas');
 
-                const toggle =
-                    document.getElementById('snow-switch');
-
-                const cursorDust =
-                    document.getElementById('cursor-dust');
-
-                const cursorTrail =
-                    document.getElementById('cursor-trail');
-
-                const buttons =
-                    document.querySelectorAll('.btn');
-
-                const snowEnabled =
-                    localStorage.getItem('snowEnabled');
-
-                const iceOverlay =
-                    document.getElementById('ice-overlay');
-
-
-                // =========================
-                // DEFAULT = OFF
-                // =========================
-
-                if (snowEnabled === 'true') {
-
-                    toggle.checked = true;
-
-                    snow.style.display = 'block';
-
-                    cursorDust.style.display = 'block';
-
-                    cursorTrail.style.display = 'block';
-
-                    buttons.forEach(function (button) {
-
-                        button.classList.add(
-                            'christmas-effects'
-                        );
-
-                    });
-
-                    text.textContent =
-                        'Effects: ON';
-
-
-                    // Start 5 second idle timer
-                    startIdleEffects();
-
-
-                } else {
-
-                    toggle.checked = false;
-
-                    snow.style.display = 'none';
-
-                    cursorDust.style.display = 'none';
-
-                    cursorTrail.style.display = 'none';
-
-                    buttons.forEach(function (button) {
-
-                        button.classList.remove(
-                            'christmas-effects'
-                        );
-
-                    });
-
-                    text.textContent =
-                        'Effects: OFF';
-
-
-                    stopIdleEffects();
-                }
-
+            if (currentSeasonalMode !== 'none') {
+                document.body.classList.add('seasonal-' + currentSeasonalMode);
             }
-        );
+
+            const symbols = currentSeasonalMode === 'halloween'
+                ? ['👻', '🦇', '🕸️']
+                : ['❄', '❅', '✦'];
+            document.querySelectorAll('#snow .snowflake').forEach(function (flake, index) {
+                flake.textContent = symbols[index % symbols.length];
+            });
+
+            const banner = document.getElementById('seasonal-banner');
+            if (!banner) return;
+
+            if (currentSeasonalMode === 'none') {
+                banner.hidden = true;
+                return;
+            }
+
+            const isHalloween = currentSeasonalMode === 'halloween';
+            const target = isHalloween
+                ? new Date(date.getFullYear(), 10, 1)
+                : new Date(date.getFullYear(), 11, 25);
+            const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            const daysRemaining = Math.max(0, Math.ceil((target - today) / 86400000));
+
+            document.getElementById('seasonal-banner-icon').textContent = isHalloween ? '👻' : '🎄';
+            document.getElementById('seasonal-banner-title').textContent = isHalloween
+                ? 'Spooky season is here'
+                : 'Merry Christmas season';
+            document.getElementById('seasonal-banner-date').textContent = date.toLocaleDateString(undefined, {
+                weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+            });
+            document.getElementById('seasonal-banner-countdown').textContent = isHalloween
+                ? daysRemaining + (daysRemaining === 1 ? ' day until November 1' : ' days until November 1')
+                : daysRemaining === 0 ? 'Merry Christmas!'
+                    : daysRemaining + (daysRemaining === 1 ? ' day until Christmas' : ' days until Christmas');
+            banner.hidden = false;
+        }
+
+        function setSeasonalEffectsEnabled(enabled, persistChoice) {
+            const snow = document.getElementById('snow');
+            const text = document.getElementById('snow-text');
+            const toggle = document.getElementById('snow-switch');
+            const cursorDust = document.getElementById('cursor-dust');
+            const cursorTrail = document.getElementById('cursor-trail');
+            if (!snow || !text || !toggle || !cursorDust || !cursorTrail) return;
+
+            toggle.checked = enabled;
+            snow.style.display = enabled ? 'block' : 'none';
+            cursorDust.style.display = enabled ? 'block' : 'none';
+            cursorTrail.style.display = enabled ? 'block' : 'none';
+            applyChristmasButtonEffects(enabled);
+
+            text.textContent = !enabled ? 'Effects: OFF'
+                : currentSeasonalMode === 'halloween' ? 'Ghosts: ON'
+                    : currentSeasonalMode === 'christmas' ? 'Snow: ON' : 'Effects: ON';
+
+            if (persistChoice) {
+                localStorage.setItem('snowEnabled', String(enabled));
+                localStorage.setItem('seasonalEffectsOverride', currentSeasonalMode + ':' + String(enabled));
+            }
+
+            if (enabled) startIdleEffects();
+            else stopIdleEffects();
+        }
+
+        function refreshSeasonalMode() {
+            const now = new Date();
+            updateSeasonalMode(now);
+
+            const override = getSeasonalOverride();
+            const enabled = override !== null
+                ? override
+                : currentSeasonalMode !== 'none' || localStorage.getItem('snowEnabled') === 'true';
+            setSeasonalEffectsEnabled(enabled, false);
+
+            const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+            setTimeout(refreshSeasonalMode, nextMidnight.getTime() - now.getTime());
+        }
+
+        function toggleSnow() {
+            const toggle =
+                document.getElementById('snow-switch');
+            if (!toggle) return;
+            setSeasonalEffectsEnabled(toggle.checked, true);
+        }
+
+        document.addEventListener('DOMContentLoaded', refreshSeasonalMode);
 
         function applyChristmasButtonEffects(enabled) {
             document.querySelectorAll('.btn').forEach(function (button) {
@@ -1093,7 +1131,8 @@
         }
 
         $(document).on('draw.dt', function () {
-            const enabled = localStorage.getItem('snowEnabled') === 'true';
+            const toggle = document.getElementById('snow-switch');
+            const enabled = toggle && toggle.checked;
 
             if (enabled) {
                 applyChristmasButtonEffects(true);
@@ -1102,7 +1141,7 @@
 
         const snow = document.getElementById('snow');
 
-        const flakes = ['❄', '❅', '❆'];
+        const flakes = ['❄', '❅', '✦'];
 
         for (let i = 0; i < 60; i++) {
             const flake = document.createElement('span');
@@ -1226,7 +1265,7 @@
                 }
 
 
-                // Light blue → pink
+                // Use a spooky accent trail during Halloween season.
                 const gradient = ctx.createLinearGradient(
                     trailPoints[0].x,
                     trailPoints[0].y,
@@ -1234,14 +1273,21 @@
                     trailPoints[trailPoints.length - 1].y
                 );
 
-                gradient.addColorStop(0, 'rgba(224, 247, 255, 0)');
-                gradient.addColorStop(0.15, 'rgba(224, 247, 255, 0.18)');
-                gradient.addColorStop(0.30, 'rgba(214, 243, 255, 0.55)');
-                gradient.addColorStop(0.45, '#D6F3FF');
-                gradient.addColorStop(0.60, '#C8EFFF');
-                gradient.addColorStop(0.75, '#BDEBFF');
-                gradient.addColorStop(0.90, '#A8E3FF');
-                gradient.addColorStop(1, '#96DAFF');
+                if (currentSeasonalMode === 'halloween') {
+                    gradient.addColorStop(0, 'rgba(91, 38, 145, 0)');
+                    gradient.addColorStop(0.3, 'rgba(177, 103, 238, 0.55)');
+                    gradient.addColorStop(0.65, '#d5a4ff');
+                    gradient.addColorStop(1, '#ff9b42');
+                } else {
+                    gradient.addColorStop(0, 'rgba(224, 247, 255, 0)');
+                    gradient.addColorStop(0.15, 'rgba(224, 247, 255, 0.18)');
+                    gradient.addColorStop(0.30, 'rgba(214, 243, 255, 0.55)');
+                    gradient.addColorStop(0.45, '#D6F3FF');
+                    gradient.addColorStop(0.60, '#C8EFFF');
+                    gradient.addColorStop(0.75, '#BDEBFF');
+                    gradient.addColorStop(0.90, '#A8E3FF');
+                    gradient.addColorStop(1, '#96DAFF');
+                }
 
                 ctx.strokeStyle = gradient;
                 ctx.lineWidth = LINE_WIDTH * 2.5;
@@ -1300,19 +1346,20 @@
 
             particle.classList.add('cursor-particle');
 
-            const particles = ['❄', '✦', '✧', '•', '❅'];
+            const particles = currentSeasonalMode === 'halloween'
+                ? ['👻', '🦇', '🕸️']
+                : ['❄', '✦', '✧', '•', '❅'];
 
             particle.textContent =
                 particles[Math.floor(Math.random() * particles.length)];
 
-            // White particle
-            particle.style.color = '#2F8FEF';
-
-            particle.style.textShadow = `
-                0 0 4px #6EC6FF,
-                0 0 8px #4FA8FF,
-                0 0 14px rgba(79, 168, 255, 0.75)
-            `;
+            if (currentSeasonalMode === 'halloween') {
+                particle.style.color = '#e5c4ff';
+                particle.style.textShadow = '0 0 6px #a454e8, 0 0 14px rgba(255, 145, 66, .75)';
+            } else {
+                particle.style.color = '#2F8FEF';
+                particle.style.textShadow = '0 0 4px #6EC6FF, 0 0 8px #4FA8FF, 0 0 14px rgba(79, 168, 255, 0.75)';
+            }
 
             particle.style.left =
                 (x + Math.random() * 20 - 10) + 'px';
@@ -2261,7 +2308,7 @@
             const iceOverlay =
                 document.getElementById('ice-overlay');
 
-            if (!toggle || !toggle.checked) {
+            if (!toggle || !toggle.checked || currentSeasonalMode === 'halloween') {
                 return;
             }
 
