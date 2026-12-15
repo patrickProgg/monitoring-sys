@@ -1048,11 +1048,12 @@
 
         function getSeasonalPreviewMode() {
             const preview = new URLSearchParams(window.location.search).get('seasonal_preview');
-            return ['halloween', 'christmas', 'newyear'].includes(preview) ? preview : null;
+            return ['none', 'halloween', 'christmas', 'newyear'].includes(preview) ? preview : null;
         }
 
         function getSeasonalPreviewDate(now) {
             const preview = getSeasonalPreviewMode();
+            if (preview === 'none') return new Date(now.getFullYear(), 1, 1);
             if (preview === 'halloween') return new Date(now.getFullYear(), 9, 17);
             if (preview === 'christmas') return new Date(now.getFullYear(), 11, 1);
             if (preview === 'newyear') return new Date(now.getFullYear(), 11, 26);
