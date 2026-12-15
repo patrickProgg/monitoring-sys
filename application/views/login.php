@@ -430,7 +430,7 @@
 
     .seasonal-login-banner[hidden] { display: none !important; }
     body.seasonal-christmas { background-image: linear-gradient(135deg, rgba(13, 53, 42, .28), rgba(12, 36, 60, .2)), url('<?= base_url('assets/images/christmas.jpg'); ?>'); }
-    body.seasonal-halloween { background-image: linear-gradient(135deg, rgba(27, 10, 48, .78), rgba(83, 34, 90, .35)), url('<?= base_url('assets/images/bg.jpeg'); ?>'); }
+    body.seasonal-halloween { background-image: linear-gradient(135deg, rgba(27, 10, 48, .78), rgba(83, 34, 90, .35)), url('<?= base_url('assets/images/halloween.jpeg'); ?>'); }
     body.seasonal-newyear { background-image: linear-gradient(135deg, rgba(16, 25, 57, .58), rgba(112, 66, 112, .28)), url('<?= base_url('assets/images/christmas.jpg'); ?>'); }
     body.seasonal-halloween .glass-card { box-shadow: 0 0 34px rgba(169, 89, 225, .48); }
     body.seasonal-christmas .glass-card { box-shadow: 0 0 34px rgba(104, 220, 175, .42); }
