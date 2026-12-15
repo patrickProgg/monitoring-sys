@@ -50,7 +50,7 @@ class View_ui_cont extends CI_Controller
         $data['total_client'] = $this->db
             ->where('status !=', '1')
             ->count_all_results('tbl_client');
-       
+
         $sql = "
             WITH loan_data AS (
                 SELECT 
@@ -396,25 +396,21 @@ class View_ui_cont extends CI_Controller
 
 
         // for loan statuses statistics (completed and ongoing loans)
-        $loan_status_data = $this->db
+        $row = $this->db
             ->select("
-                CASE 
-                    WHEN l.added_amt != 0 AND l.complete_date IS NOT NULL THEN 'completed'
-                    ELSE 'ongoing'
-                END as status,
-                COUNT(*) as count
+                SUM(CASE WHEN l.status = 'completed' THEN 1 ELSE 0 END) as completed,
+                SUM(CASE WHEN l.status = 'completed' THEN 0 ELSE 1 END) as ongoing
             ")
             ->from('tbl_loan l')
             ->join('tbl_client c', 'l.cl_id = c.id')
             ->where("(l.added_amt != 0 AND l.complete_date IS NOT NULL) OR l.status = 'ongoing'", NULL, FALSE)
-            ->group_by('1')
             ->get()
-            ->result_array();
+            ->row_array();
 
-        $data['loan_status_counts'] = [];
-        foreach ($loan_status_data as $row) {
-            $data['loan_status_counts'][$row['status']] = $row['count'];
-        }
+        $data['loan_status_counts'] = [
+            'completed' => (int) $row['completed'],
+            'ongoing' => (int) $row['ongoing'],
+        ];
 
         // Get overdue clients with full_name and count of overdue loans
         $data['overdue_clients'] = $this->db
@@ -1034,7 +1030,7 @@ class View_ui_cont extends CI_Controller
         $this->load->view('history');
         $this->load->view('layouts/footer');
     }
-    
+
     public function maintenance()
     {
         $this->load->view('maintenance');
