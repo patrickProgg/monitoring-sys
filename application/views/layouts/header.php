@@ -1018,18 +1018,6 @@
             return 'none';
         }
 
-        function getSeasonalPreviewMode() {
-            const preview = new URLSearchParams(window.location.search).get('seasonal_preview');
-            return preview === 'halloween' || preview === 'christmas' ? preview : null;
-        }
-
-        function getSeasonalPreviewDate(now) {
-            const preview = getSeasonalPreviewMode();
-            if (preview === 'halloween') return new Date(now.getFullYear(), 9, 17);
-            if (preview === 'christmas') return new Date(now.getFullYear(), 11, 1);
-            return now;
-        }
-
         function getSeasonalOverride() {
             const saved = localStorage.getItem('seasonalEffectsOverride');
             if (!saved) return null;
@@ -1075,14 +1063,10 @@
             document.getElementById('seasonal-banner-date').textContent = date.toLocaleDateString(undefined, {
                 weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
             });
-            const countdown = isHalloween
+            document.getElementById('seasonal-banner-countdown').textContent = isHalloween
                 ? daysRemaining + (daysRemaining === 1 ? ' day until November 1' : ' days until November 1')
                 : daysRemaining === 0 ? 'Merry Christmas!'
                     : daysRemaining + (daysRemaining === 1 ? ' day until Christmas' : ' days until Christmas');
-            const isPreview = getSeasonalPreviewMode() !== null;
-            document.getElementById('seasonal-banner-countdown').textContent = isPreview
-                ? 'PREVIEW · ' + countdown
-                : countdown;
             banner.hidden = false;
         }
 
@@ -1115,13 +1099,12 @@
 
         function refreshSeasonalMode() {
             const now = new Date();
-            const preview = getSeasonalPreviewMode() !== null;
-            updateSeasonalMode(getSeasonalPreviewDate(now));
+            updateSeasonalMode(now);
 
             const override = getSeasonalOverride();
-            const enabled = !preview && override !== null
+            const enabled = override !== null
                 ? override
-                : preview || currentSeasonalMode !== 'none' || localStorage.getItem('snowEnabled') === 'true';
+                : currentSeasonalMode !== 'none' || localStorage.getItem('snowEnabled') === 'true';
             setSeasonalEffectsEnabled(enabled, false);
 
             const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
