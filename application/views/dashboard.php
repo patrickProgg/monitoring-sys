@@ -174,7 +174,7 @@
                 </span>
             </li>
         </a>
-       
+
         <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
             <!-- <i class='bx bx-dollar-circle' style="background: rgba(255, 159, 64, 0.2); color: rgba(255, 159, 64, 1);"></i> -->
             <span class="text">
@@ -248,26 +248,6 @@
                 <p>Total Amount</p>
             </span>
         </li>
-
-        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
-                <!-- <i class='bx bx-log-out' style="background: rgba(153, 102, 255, 0.2); color: rgba(153, 102, 255, 1);"></i> -->
-                <span class="text">
-                    <h3>₱ <?= number_format($total_pull_out, 2) ?></h3>
-                    <p>Total Pull Out</p>
-                </span>
-            </li>
-        </a>
-
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
-                <span class="text">
-                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
-                    <p>Total Expenses</p>
-                </span>
-            </li>
-        </a>
     </ul>
 
     <ul class="box-info">
@@ -328,6 +308,28 @@
                 <span class="text">
                     <h3>₱ <?= number_format($christmas, 2) ?></h3>
                     <p>Christmas Fund</p>
+                </span>
+            </li>
+        </a>
+
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
+                <!-- <i class='bx bx-log-out' style="background: rgba(153, 102, 255, 0.2); color: rgba(153, 102, 255, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_pull_out, 2) ?></h3>
+                    <p>Total Pull Out</p>
+                </span>
+            </li>
+        </a>
+    </ul>
+
+    <ul class="box-info">
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Total Expenses</p>
                 </span>
             </li>
         </a>
