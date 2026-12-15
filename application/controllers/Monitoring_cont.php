@@ -178,6 +178,12 @@ class Monitoring_cont extends CI_Controller
             a.contact_no_2,
             CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
             COUNT(DISTINCT b.id) AS loan_count,
+            COALESCE(SUM(
+                CASE 
+                    WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
+                    ELSE b.capital_amt
+                END
+            ), 0) AS total_loan_amount,
             MAX(CASE WHEN b.status = "ongoing" THEN b.due_date END) AS latest_due_date,
             (
                 SELECT b2.capital_amt FROM tbl_loan b2
@@ -187,6 +193,11 @@ class Monitoring_cont extends CI_Controller
         ', FALSE)
             ->from('tbl_client as a')
             ->join('tbl_loan as b', 'b.cl_id = a.id', 'left')
+            ->join(
+                '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p',
+                'p.loan_id = b.id',
+                'left'
+            )
             ->where('a.status', $status)
             ->group_by('a.id')
             ->order_by($orderColumn, $orderDir, FALSE);
@@ -207,47 +218,6 @@ class Monitoring_cont extends CI_Controller
         }
 
         $data = $this->db->get()->result_array();
-
-        // Payment totals are only needed for clients on this DataTable page.
-        // Restrict the payment aggregation before grouping instead of scanning
-        // every payment in the database for every table request.
-        $pageClientIds = array_values(array_filter(array_map(function ($row) {
-            return (int) $row['id'];
-        }, $data)));
-
-        foreach ($data as &$client) {
-            $client['total_loan_amount'] = 0;
-        }
-        unset($client);
-
-        if (!empty($pageClientIds)) {
-            $paymentTotals = $this->db
-                ->select('payment.loan_id, SUM(payment.amt) AS payment_total', FALSE)
-                ->from('tbl_payment as payment')
-                ->join('tbl_loan as payment_loan', 'payment_loan.id = payment.loan_id')
-                ->where_in('payment_loan.cl_id', $pageClientIds)
-                ->group_by('payment.loan_id')
-                ->get_compiled_select();
-
-            $loanAmounts = $this->db
-                ->select('loan.cl_id, SUM(CASE WHEN loan.status = "overdue" THEN COALESCE(payments.payment_total, 0) ELSE loan.capital_amt END) AS total_loan_amount', FALSE)
-                ->from('tbl_loan as loan')
-                ->join("($paymentTotals) as payments", 'payments.loan_id = loan.id', 'left', FALSE)
-                ->where_in('loan.cl_id', $pageClientIds)
-                ->group_by('loan.cl_id')
-                ->get()
-                ->result_array();
-
-            $amountByClient = [];
-            foreach ($loanAmounts as $loanAmount) {
-                $amountByClient[(int) $loanAmount['cl_id']] = $loanAmount['total_loan_amount'];
-            }
-
-            foreach ($data as &$client) {
-                $client['total_loan_amount'] = $amountByClient[(int) $client['id']] ?? 0;
-            }
-            unset($client);
-        }
 
         echo json_encode([
             'draw' => (int) $this->input->post('draw'),
