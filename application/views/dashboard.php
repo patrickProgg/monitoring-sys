@@ -176,7 +176,9 @@
 </style>
 <div id="seasonal-banner" class="seasonal-banner mt-3" role="status" aria-live="polite" hidden>
     <div class="seasonal-banner-copy">
-        <span id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true"></span>
+        <div id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true">
+            <img id="seasonal-banner-image" alt="">
+        </div>
         <div>
             <span id="seasonal-banner-title" class="seasonal-banner-title"></span>
             <span id="seasonal-banner-date" class="seasonal-banner-date"></span>

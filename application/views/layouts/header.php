@@ -439,7 +439,21 @@
 
         .seasonal-banner[hidden] { display: none !important; }
         .seasonal-banner-copy { display: flex; align-items: center; gap: 14px; }
-        .seasonal-banner-icon { font-size: 30px; line-height: 1; }
+        .seasonal-banner-icon {
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+        .seasonal-banner-icon img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1.5px);
+            transform: scale(1.08);
+        }
         .seasonal-banner-title { display: block; font-weight: 700; font-size: 16px; }
         .seasonal-banner-date { display: block; opacity: .88; font-size: 12px; margin-top: 2px; }
         .seasonal-banner-countdown { font-size: 12px; font-weight: 600; text-align: right; }
@@ -1103,7 +1117,8 @@
             const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
             const daysRemaining = Math.max(0, Math.ceil((target - today) / 86400000));
 
-            document.getElementById('seasonal-banner-icon').textContent = isHalloween ? '👻' : isChristmas ? '🎄' : '🎉';
+            const seasonImage = isHalloween ? 'halloween_icon.jpeg' : isChristmas ? 'christmas_icon.jpeg' : 'newyear_icon.jpeg';
+            document.getElementById('seasonal-banner-image').src = '<?= base_url('assets/images/'); ?>' + seasonImage;
             document.getElementById('seasonal-banner-title').textContent = isHalloween
                 ? 'Spooky season is here'
                 : isChristmas ? 'Christmas Season' : 'New Year Season';
