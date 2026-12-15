@@ -64,7 +64,7 @@
                 <div class="row">
                     <div class="col-2 d-flex flex-column align-items-start gap-2">
                         <button class="btn btn-primary" onclick="openModal('addExpenses')">
-                            <i class="fas fa-file-invoice-dollar me-1"></i> Add New
+                            <i class="fas fa-wallet me-1"></i> Add New
                         </button>
                     </div>
 
@@ -263,7 +263,7 @@
                 render: function (data, type, row) {
                     return `
                         <button class="btn btn-sm btn-success me-1" onclick='openModal("editExpenses", ${JSON.stringify(row)})'>
-                            <i class="fas fa-pen-to-square"></i> Edit
+                            <i class="fas fa-edit"></i> Edit
                         </button>
                         <button class="btn btn-sm btn-danger" onclick="deleteBtn('${data}')">
                             <i class="fas fa-trash"></i> Delete
@@ -531,7 +531,7 @@
         const submitBtn = document.getElementById('submitBtn');
         submitBtn.innerHTML = action.startsWith('add') ?
             '<i class="fas fa-plus me-1"></i> Add' :
-            '<i class="fas fa-pen-to-square me-1"></i> Update';
+            '<i class="fas fa-edit me-1"></i> Update';
         if (action === 'editExpenses' && row) {
             $("#expenseRows").empty();
 
