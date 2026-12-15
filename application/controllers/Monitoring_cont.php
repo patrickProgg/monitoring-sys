@@ -138,11 +138,10 @@ class Monitoring_cont extends CI_Controller
             0 => 'a.acc_no',
             1 => 'a.full_name',
             2 => 'a.address',
-            3 => 'contact_no',
-            4 => 'loan_count',
-            5 => 'latest_running_balance',
-            6 => 'a.date_added',
-            7 => 'latest_due_date',
+            3 => 'loan_count',
+            4 => 'latest_running_balance',
+            5 => 'a.date_added',
+            6 => 'latest_due_date',
         ];
         $orderColumn = $columns[$orderIdx] ?? 'a.id';
 
