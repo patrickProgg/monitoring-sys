@@ -50,6 +50,112 @@
         color: white;
     }
 
+    #content .modal .modal-content {
+        overflow: hidden;
+        border: 1px solid #e2e8ef;
+        border-radius: 14px;
+        box-shadow: 0 18px 48px rgba(15, 35, 55, .18);
+    }
+
+    #content .modal .modal-header {
+        padding: 16px 20px;
+        background: #fff !important;
+        border-bottom: 1px solid #e8edf2 !important;
+    }
+
+    #content .modal .modal-title {
+        color: #18324b;
+        font-size: 1.05rem;
+    }
+
+    #content .modal .modal-body {
+        padding: 20px;
+        background: #f7f9fc;
+    }
+
+    #content .modal .modal-body .card {
+        overflow: hidden;
+        border: 1px solid #e4eaf0 !important;
+        border-radius: 11px !important;
+        box-shadow: none !important;
+    }
+
+    #content .modal .modal-body .card-header {
+        padding: 14px 18px;
+        background: #fff !important;
+        border-bottom: 1px solid #edf0f4 !important;
+    }
+
+    #content .modal .modal-body .card-header h6 {
+        color: #29445e;
+        font-size: .9rem;
+    }
+
+    #content .modal .modal-body .card-body {
+        padding: 18px;
+    }
+
+    #content .modal .form-label {
+        display: block;
+        margin-bottom: 6px !important;
+        color: #536477 !important;
+        font-size: .72rem !important;
+        font-weight: 600 !important;
+        letter-spacing: .045em;
+    }
+
+    #content .modal .form-label > i {
+        display: none;
+    }
+
+    #content .modal .form-control,
+    #content .modal .form-select {
+        min-height: 42px;
+        border-color: #d8e0e8;
+        border-radius: 7px;
+        color: #273746;
+        font-size: .92rem;
+    }
+
+    #content .modal .input-group-text {
+        border-color: #d8e0e8 !important;
+        background: #f1f4f7 !important;
+        color: #536477;
+    }
+
+    #content .modal .modal-footer {
+        padding: 14px 20px;
+        background: #fff;
+        border-top: 1px solid #e8edf2 !important;
+    }
+
+    #content .modal .btn {
+        border-radius: 7px;
+        font-weight: 500;
+    }
+
+    #content .modal .quick-capital:hover,
+    #content .modal .quick-loan-amount:hover {
+        background: #245b87;
+        border-color: #245b87;
+        color: #fff;
+    }
+
+    .required-mark {
+        color: #c23b45;
+        margin-left: 3px;
+    }
+
+    @media (max-width: 575.98px) {
+        #content .modal .modal-body {
+            padding: 14px;
+        }
+
+        #content .modal .modal-body .card-body {
+            padding: 14px;
+        }
+    }
+
     /* Summary display */
     .bg-light {
         background-color: #f8f9fa !important;
@@ -118,7 +224,7 @@
                     <div class="modal-header bg-light border-bottom">
                         <h5 class="modal-title fw-bold">
                             <i class="fas fa-user-plus me-2 text-primary"></i>
-                            Client Details
+                            Add New Client
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
@@ -138,50 +244,51 @@
                                         <div class="row mb-4">
                                             <div class="col-md-3">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-hashtag me-1"></i> ACC NO.
+                                                    ACCOUNT NUMBER
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Acc No." id="acc_no" name="acc_no"
+                                                    placeholder="Enter account number" id="acc_no" name="acc_no"
                                                     autocomplete="off">
                                             </div>
                                             <div class="col-md-9">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-user me-1"></i> FULL NAME
+                                                    FULL NAME <span class="required-mark" aria-hidden="true">*</span>
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Fullname" id="full_name" name="full_name"
+                                                    placeholder="Enter full name" id="full_name" name="full_name"
+                                                    aria-required="true"
                                                     autocomplete="off">
                                             </div>
                                         </div>
 
                                         <div class="mb-4">
                                             <label class="form-label fw-bold text-muted small mb-2">
-                                                <i class="fas fa-map-marker-alt me-1"></i> ADDRESS
+                                                ADDRESS
                                             </label>
                                             <input type="text" class="form-control form-control-lg"
-                                                placeholder="Enter Address" id="address" name="address">
+                                                placeholder="Enter street or area" id="address" name="address">
                                         </div>
 
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-phone me-1"></i> CONTACT #
+                                                    CONTACT NUMBER
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Contact #" id="contact_no_1" name="contact_no_1"
+                                                    placeholder="Enter contact number" id="contact_no_1" name="contact_no_1"
                                                     autocomplete="off" maxlength="11">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-phone-alt me-1"></i> ALT CONTACT #
+                                                    ALTERNATE CONTACT
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Contact #" id="contact_no_2" name="contact_no_2"
+                                                    placeholder="Enter alternate contact" id="contact_no_2" name="contact_no_2"
                                                     autocomplete="off" maxlength="11">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-calendar-alt me-1"></i> DATE
+                                                    DATE ADDED
                                                 </label>
                                                 <input type="date" class="form-control form-control-lg" id="date_added"
                                                     name="date_added" value="<?= date('Y-m-d') ?>">
@@ -203,28 +310,29 @@
                                         <div class="row mb-4">
                                             <div class="col-md-3">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-coins me-1"></i> AMOUNT
+                                                    CAPITAL AMOUNT <span class="required-mark" aria-hidden="true">*</span>
                                                 </label>
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
                                                     <input type="number" class="form-control form-control-lg"
                                                         id="capital_amt" name="capital_amt" placeholder="0.00" min="0"
-                                                        step="0.01">
+                                                        step="0.01" aria-required="true">
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-percent me-1"></i> INTEREST %
+                                                    INTEREST RATE <span class="required-mark" aria-hidden="true">*</span>
                                                 </label>
                                                 <div class="input-group">
                                                     <input type="number" class="form-control form-control-lg"
-                                                        id="interest" name="interest" value="15" min="0" step="0.1">
+                                                        id="interest" name="interest" value="15" min="0" step="0.1"
+                                                        aria-required="true">
                                                     <span class="input-group-text bg-light border-0">%</span>
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-plus-circle me-1"></i> ADDED AMOUNT
+                                                    ADDITIONAL AMOUNT
                                                 </label>
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
@@ -235,7 +343,7 @@
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-calculator me-1"></i> TOTAL AMOUNT
+                                                    TOTAL LOAN AMOUNT
                                                 </label>
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
@@ -249,7 +357,7 @@
 
                                         <div>
                                             <label class="form-label fw-bold text-muted small mb-2">
-                                                <i class="fas fa-bolt me-1"></i> QUICK SELECT AMOUNT
+                                                QUICK AMOUNTS
                                             </label>
                                             <div class="d-flex gap-2 flex-wrap">
                                                 <button type="button"
@@ -279,6 +387,9 @@
 
                             <div class="row">
                                 <div class="d-flex justify-content-end">
+                                    <small class="text-muted me-auto align-self-center">
+                                        <span class="required-mark" aria-hidden="true">*</span> Required fields
+                                    </small>
                                     <button type="button" id="add_client" name="submit" class="btn btn-primary">
                                         <i class="fas fa-save me-1"></i> Save Client
                                     </button>
@@ -304,7 +415,7 @@
                     <div class="modal-header bg-light border-bottom">
                         <h5 class="modal-title fw-bold">
                             <i class="fas fa-edit me-2 text-primary"></i>
-                            Edit Client Details
+                            Edit Client
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
@@ -327,50 +438,50 @@
                                         <div class="row mb-4">
                                             <div class="col-md-3">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-hashtag me-1"></i> ACC NO.
+                                                    ACCOUNT NUMBER
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Acc No." id="edit_acc_no" name="edit_acc_no"
+                                                    placeholder="Enter account number" id="edit_acc_no" name="edit_acc_no"
                                                     autocomplete="off">
                                             </div>
                                             <div class="col-md-9">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-user me-1"></i> FULL NAME
+                                                    FULL NAME <span class="required-mark" aria-hidden="true">*</span>
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Fullname" id="edit_full_name"
-                                                    name="edit_full_name" autocomplete="off">
+                                                    placeholder="Enter full name" id="edit_full_name"
+                                                    name="edit_full_name" autocomplete="off" aria-required="true">
                                             </div>
                                         </div>
 
                                         <div class="mb-4">
                                             <label class="form-label fw-bold text-muted small mb-2">
-                                                <i class="fas fa-map-marker-alt me-1"></i> ADDRESS
+                                                ADDRESS
                                             </label>
                                             <input type="text" class="form-control form-control-lg"
-                                                placeholder="Enter Address" id="edit_address" name="edit_address">
+                                                placeholder="Enter street or area" id="edit_address" name="edit_address">
                                         </div>
 
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-phone me-1"></i> CONTACT #
+                                                    CONTACT NUMBER
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Contact #" id="edit_contact_no_1"
+                                                    placeholder="Enter contact number" id="edit_contact_no_1"
                                                     name="edit_contact_no_1" autocomplete="off" maxlength="11">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-phone-alt me-1"></i> ALT CONTACT #
+                                                    ALTERNATE CONTACT
                                                 </label>
                                                 <input type="text" class="form-control form-control-lg"
-                                                    placeholder="Enter Contact #" id="edit_contact_no_2"
+                                                    placeholder="Enter alternate contact" id="edit_contact_no_2"
                                                     name="edit_contact_no_2" autocomplete="off" maxlength="11">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-calendar-alt me-1"></i> DATE STARTED
+                                                    DATE ADDED
                                                 </label>
                                                 <input type="date" class="form-control form-control-lg"
                                                     id="edit_start_date" name="edit_start_date"
@@ -382,6 +493,11 @@
                             </div>
 
                             <!-- Action Buttons -->
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <span class="required-mark" aria-hidden="true">*</span> Required field
+                                </small>
+                            </div>
                             <div class="row">
                                 <div class="d-flex justify-content-end align-items-center">
                                     <button type="button" id="deleteBtn" class="btn btn-outline-danger me-auto">
