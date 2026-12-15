@@ -507,11 +507,11 @@
                 className: 'text-center',
                 render: function (data, type, row) {
                     return `
-                        <button class="btn btn-sm btn-danger" onclick="recoverBtn('${data}','pull_out')">
+                        <button class="btn btn-sm btn-success" onclick="recoverBtn('${data}','pull_out')">
                             <i class="fas fa-undo"></i> Recover
                         </button>
-                        <button class="btn btn-sm btn-outline-danger" onclick="deletePermanentBtn('${data}','pull_out')">
-                            <i class="fas fa-trash-alt"></i> Delete Permanent
+                        <button class="btn btn-sm btn-danger" onclick="deletePermanentBtn('${data}','pull_out')">
+                            <i class="fas fa-trash-alt"></i> Delete
                         </button>
                     `;
                 }
@@ -581,11 +581,11 @@
                 className: 'text-center',
                 render: function (data, type, row) {
                     return `
-                        <button class="btn btn-sm btn-danger" onclick="recoverBtn('${data}','expenses')">
+                        <button class="btn btn-sm btn-success" onclick="recoverBtn('${data}','expenses')">
                             <i class="fas fa-undo"></i> Recover
                         </button>
-                        <button class="btn btn-sm btn-outline-danger" onclick="deletePermanentBtn('${data}','expenses')">
-                            <i class="fas fa-trash-alt"></i> Delete Permanent
+                        <button class="btn btn-sm btn-danger" onclick="deletePermanentBtn('${data}','expenses')">
+                            <i class="fas fa-trash-alt"></i> Delete
                         </button>
                     `;
                 }
