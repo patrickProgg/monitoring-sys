@@ -1,9 +1,10 @@
 <style>
     .total-box {
-        background: linear-gradient(135deg, var(--light-blue), #ffffff);
-        border-radius: 12px;
+        background: #fff;
+        border-radius: 10px;
         padding: 12px 16px;
-        border: 1px solid var(--light-blue);
+        border: 1px solid #e3eaf1;
+        box-shadow: 0 2px 8px rgba(15, 35, 55, .05);
         height: 58px;
         display: flex;
         flex-direction: column;
@@ -20,7 +21,7 @@
     .total-value {
         font-size: 16px;
         font-weight: 600;
-        color: var(--blue);
+        color: #245b87;
         line-height: 1.2;
     }
 
@@ -41,8 +42,35 @@
     /* Form control focus effects */
     .form-control:focus,
     .form-select:focus {
-        border-color: #ffc107;
-        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+        border-color: #4c86b3;
+        box-shadow: 0 0 0 0.2rem rgba(76, 134, 179, 0.18);
+    }
+
+    #content .table-data .order {
+        background: #fff !important;
+        border: 1px solid #e6ebf0;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(15, 35, 55, .06);
+        padding: 18px;
+    }
+
+    #expenses_table thead th {
+        background: #f3f6fa;
+        color: #35485a;
+        border-bottom: 1px solid #dfe6ed;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .035em;
+        vertical-align: middle;
+    }
+
+    #expenses_table tbody td {
+        color: #344454;
+        vertical-align: middle;
+    }
+
+    #expenses_table tbody tr:hover {
+        background-color: #f7f9fc;
     }
 
     /* Quick amount buttons hover */
