@@ -250,11 +250,18 @@
         </li>
     </ul>
 
-    <ul class="box-info">
+    <!-- ===== Pull Out Running Balance Header ===== -->
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 15px;">
+        <span style="font-weight: 600; font-size: 16px;">Pull Out Running Balance</span>
+        <i id="cardToggleIcon" class='bx bx-chevron-up' style="font-size: 22px; cursor: pointer;"
+            onclick="togglePullOutCard()"></i>
+    </div>
+    <hr style="margin: 0 15px 10px 15px; border: 0; border-top: 1px solid #ddd;">
+
+    <ul class="box-info" id="pullOutCard">
         <!-- pull out running total -->
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($processing_fee, 2) ?></h3>
                     <p>Processing Fee</p>
@@ -262,9 +269,8 @@
             </li>
         </a>
 
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($ticket, 2) ?></h3>
                     <p>Ticket</p>
@@ -272,9 +278,8 @@
             </li>
         </a>
 
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($profit, 2) ?></h3>
                     <p>Profit Share</p>
@@ -282,9 +287,8 @@
             </li>
         </a>
 
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($expansion, 2) ?></h3>
                     <p>Expansion</p>
@@ -292,9 +296,8 @@
             </li>
         </a>
 
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($capital, 2) ?></h3>
                     <p>Pull Out Capital</p>
@@ -302,9 +305,8 @@
             </li>
         </a>
 
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
-                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+        <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($christmas, 2) ?></h3>
                     <p>Christmas Fund</p>
@@ -314,7 +316,6 @@
 
         <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
             <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
-                <!-- <i class='bx bx-log-out' style="background: rgba(153, 102, 255, 0.2); color: rgba(153, 102, 255, 1);"></i> -->
                 <span class="text">
                     <h3>₱ <?= number_format($total_pull_out, 2) ?></h3>
                     <p>Total Pull Out</p>
@@ -694,6 +695,21 @@
 
 
 <script>
+
+    function togglePullOutCard() {
+        var card = document.getElementById('pullOutCard');
+        var icon = document.getElementById('cardToggleIcon');
+
+        if (card.style.display === 'none') {
+            card.style.display = '';
+            icon.classList.remove('bx-chevron-down');
+            icon.classList.add('bx-chevron-up');
+        } else {
+            card.style.display = 'none';
+            icon.classList.remove('bx-chevron-up');
+            icon.classList.add('bx-chevron-down');
+        }
+    }
 
     function showOverdueClients() {
         var list = document.getElementById('overdueList');
