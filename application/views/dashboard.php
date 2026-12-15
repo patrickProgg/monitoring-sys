@@ -279,6 +279,67 @@
                 </span>
             </li>
         </a>
+
+        <!-- pull out running total -->
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Processing Fee</p>
+                </span>
+            </li>
+        </a>
+
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Ticket</p>
+                </span>
+            </li>
+        </a>
+
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Profit Share</p>
+                </span>
+            </li>
+        </a>
+
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Expansion</p>
+                </span>
+            </li>
+        </a>
+
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Pull Out Capital</p>
+                </span>
+            </li>
+        </a>
+
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91); ">
+                <!-- <i class='bx bxs-flame' style="background: rgba(54, 162, 235, 0.2); color: rgba(54, 162, 235, 1);"></i> -->
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Christmas Fund</p>
+                </span>
+            </li>
+        </a>
     </ul>
 </div>
 
