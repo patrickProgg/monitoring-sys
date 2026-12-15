@@ -394,8 +394,12 @@
         }
 
         body.seasonal-halloween .snowflake {
-            color: rgba(242, 218, 255, 0.9);
-            filter: drop-shadow(0 0 7px rgba(179, 92, 255, 0.8));
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(224, 218, 205, .9) 0%, rgba(128, 119, 108, .65) 55%, rgba(70, 66, 61, 0) 100%);
+            color: transparent;
+            filter: blur(.5px) drop-shadow(0 0 3px rgba(153, 145, 133, .35));
             animation-name: ghostFall;
         }
 
@@ -1143,7 +1147,7 @@
             }
 
             const symbols = currentSeasonalMode === 'halloween'
-                ? ['👻', '🦇', '🕸️']
+                ? ['']
                 : currentSeasonalMode === 'newyear'
                     ? ['🎉', '🎊', '✨']
                     : ['❄', '❅', '✦'];
