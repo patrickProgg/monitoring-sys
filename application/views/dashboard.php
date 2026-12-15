@@ -154,7 +154,7 @@
         box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
     }
 </style>
-<div id="seasonal-banner" class="seasonal-banner mt-2" role="status" aria-live="polite" hidden>
+<!-- <div id="seasonal-banner" class="seasonal-banner pt-3" role="status" aria-live="polite" hidden>
     <div class="seasonal-banner-copy">
         <span id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true"></span>
         <div>
@@ -163,7 +163,7 @@
         </div>
     </div>
     <span id="seasonal-banner-countdown" class="seasonal-banner-countdown"></span>
-</div>
+</div> -->
 <?php if (!empty($show_greeting)): ?>
     <div id="greeting-toast" class="alert alert-primary" style="transition: opacity 1s;">
         <h4><?= $greeting ?></h4>
@@ -173,6 +173,15 @@
 <?php extract($data ?? [], EXTR_SKIP); ?>
 
 <div class="row px-3 pt-3" style="padding-top:10px">
+
+    <div class="seasonal-banner-copy">
+        <span id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true"></span>
+        <div>
+            <span id="seasonal-banner-title" class="seasonal-banner-title"></span>
+            <span id="seasonal-banner-date" class="seasonal-banner-date"></span>
+        </div>
+    </div>
+    <span id="seasonal-banner-countdown" class="seasonal-banner-countdown"></span>
 
     <ul class="box-info">
         <a href="<?= base_url(); ?>client" style="text-decoration: none; color: inherit;">
