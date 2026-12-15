@@ -616,6 +616,33 @@ class Monitoring_cont extends CI_Controller
             ]);
         }
     }
+    public function delete_permanent()
+    {
+        $id = $this->input->post('id');
+        $type = $this->input->post('type');
+
+        $this->db->where('id', $id);
+
+        if ($type === "client") {
+            $deleted = $this->db->delete('tbl_client');
+        } else if ($type === "pull_out") {
+            $deleted = $this->db->delete('tbl_pull_out');
+        } else if ($type === "expenses") {
+            $deleted = $this->db->delete('tbl_expenses');
+        }
+
+        if ($deleted) {
+            echo json_encode([
+                'status' => 'success',
+                'message' => 'Data permanently deleted.'
+            ]);
+        } else {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Failed to delete data.'
+            ]);
+        }
+    }
 
     public function get_daily_report()
     {

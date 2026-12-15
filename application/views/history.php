@@ -510,6 +510,9 @@
                         <button class="btn btn-sm btn-danger" onclick="recoverBtn('${data}','pull_out')">
                             <i class="fas fa-undo"></i> Recover
                         </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deletePermanentBtn('${data}','pull_out')">
+                            <i class="fas fa-trash-alt"></i> Delete Permanent
+                        </button>
                     `;
                 }
             }
@@ -581,9 +584,11 @@
                         <button class="btn btn-sm btn-danger" onclick="recoverBtn('${data}','expenses')">
                             <i class="fas fa-undo"></i> Recover
                         </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deletePermanentBtn('${data}','expenses')">
+                            <i class="fas fa-trash-alt"></i> Delete Permanent
+                        </button>
                     `;
                 }
-            }
 
         ]
     });
@@ -648,6 +653,65 @@
         });
     }
 
+    function deletePermanentBtn(id, type) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This action will permanently delete the data!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Show loading Swal
+                Swal.fire({
+                    title: 'Deleting...',
+                    html: 'Please wait while data is being deleted.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: "<?php echo base_url('Monitoring_cont/delete_permanent'); ?>",
+                    type: 'POST',
+                    data: {
+                        id: id,
+                        type: type
+                    },
+                    dataType: 'json',
+                    success: function (res) {
+                        Swal.close(); // Close loading Swal
+
+                        Swal.fire({
+                            title: 'Deleted!',
+                            text: res.message,
+                            icon: 'success',
+                            timer: 800,
+                            showConfirmButton: false,
+                            timerProgressBar: true
+                        }).then(() => {
+                            if (type === "client") {
+                                client_table.ajax.reload();
+                            } else if (type === "pull_out") {
+                                pull_out_table.ajax.reload();
+                            } else {
+                                expenses_table.ajax.reload();
+                            }
+                        });
+                    },
+                    error: function (err) {
+                        Swal.close(); // Close loading Swal
+                        console.log(err);
+                        Swal.fire('Error', 'Server error. Check console.', 'error');
+                    }
+                });
+            }
+        });
+    }
 
     function openViewModal(id, fullname, address, acc_no) {
         $('#viewLoaner').modal('show');
