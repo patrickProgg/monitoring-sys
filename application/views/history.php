@@ -87,15 +87,15 @@
                                     <tr>
                                         <th style="width: 4%;  vertical-align: middle; text-align:center;">NO</th>
                                         <th style="width: 9%;  vertical-align: middle;">DATE</th>
-                                        <th style="width: 11%; vertical-align: middle;">PROCESSING FEE</th>
+                                        <th style="width: 10%; vertical-align: middle;">PROCESSING FEE</th>
                                         <th style="width: 10%; vertical-align: middle;">TICKET AMT</th>
-                                        <th style="width: 11%; vertical-align: middle;">SHARING PROFIT</th>
-                                        <th style="width: 13%; vertical-align: middle;">PONDO PULL OUT FOR EXPANSION
+                                        <th style="width: 10%; vertical-align: middle;">SHARING PROFIT</th>
+                                        <th style="width: 10%; vertical-align: middle;">PONDO PULL OUT FOR EXPANSION
                                         </th>
-                                        <th style="width: 11%; vertical-align: middle;">PULL OUT CAPITAL</th>
+                                        <th style="width: 10%; vertical-align: middle;">PULL OUT CAPITAL</th>
                                         <th style="width: 10%; vertical-align: middle;">CHRISTMAS FUND</th>
                                         <th style="width: 10%; vertical-align: middle;">TOTAL AMT</th>
-                                        <th style="width: 20%; vertical-align: middle; text-align: center;">ACTION</th>
+                                        <th style="width: 26%; vertical-align: middle; text-align: center;">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
