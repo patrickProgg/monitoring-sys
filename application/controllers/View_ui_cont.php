@@ -50,7 +50,7 @@ class View_ui_cont extends CI_Controller
         $data['total_client'] = $this->db
             ->where('status !=', '1')
             ->count_all_results('tbl_client');
-       
+
         $sql = "
             WITH loan_data AS (
                 SELECT 
@@ -176,6 +176,19 @@ class View_ui_cont extends CI_Controller
             ->get('tbl_expenses')
             ->row()
             ->amt;
+
+        $query = $this->db
+            ->select('processing_fee, ticket, profit, expansion, capital, christmas')
+            ->from('tbl_balance')
+            ->get();
+
+        $result = $query->row();
+        $data['processing_fee'] = $result->processing_fee ?? 0;
+        $data['ticket'] = $result->ticket ?? 0;
+        $data['profit'] = $result->profit ?? 0;
+        $data['expansion'] = $result->expansion ?? 0;
+        $data['capital'] = $result->capital ?? 0;
+        $data['christmas'] = $result->christmas ?? 0;
 
         // In your controller, after fetching the data:
         $payment_subquery = "
@@ -1034,7 +1047,7 @@ class View_ui_cont extends CI_Controller
         $this->load->view('history');
         $this->load->view('layouts/footer');
     }
-    
+
     public function maintenance()
     {
         $this->load->view('maintenance');
