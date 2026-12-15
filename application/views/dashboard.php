@@ -248,6 +248,15 @@
                 <p>Total Amount</p>
             </span>
         </li>
+
+        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
+            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
+                <span class="text">
+                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
+                    <p>Total Expenses</p>
+                </span>
+            </li>
+        </a>
     </ul>
 
     <!-- ===== Pull Out Running Balance Header ===== -->
@@ -315,7 +324,7 @@
         </a>
 
         <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
+            <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
                     <h3>₱ <?= number_format($pull_out_bal, 2) ?></h3>
                     <p>Total Pull Out</p>
@@ -324,24 +333,6 @@
         </a>
     </ul>
 
-    <!-- ===== Total Expenses Header ===== -->
-    <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 15px;">
-        <span style="font-weight: 600; font-size: 16px;">Total Expenses</span>
-        <i id="expensesToggleIcon" class='bx bx-chevron-up' style="font-size: 22px; cursor: pointer;"
-            onclick="toggleExpensesCard()"></i>
-    </div>
-    <hr style="margin: 0 15px 10px 15px; border: 0; border-top: 1px solid #ddd;">
-
-    <ul class="box-info" id="expensesCard">
-        <a href="<?= base_url(); ?>expenses" style="text-decoration: none; color: inherit;">
-            <li style="border-bottom: 2px solid rgba(54, 162, 235, 1);">
-                <span class="text">
-                    <h3>₱ <?= number_format($total_expenses, 2) ?></h3>
-                    <p>Total Expenses</p>
-                </span>
-            </li>
-        </a>
-    </ul>
 </div>
 
 
@@ -706,21 +697,6 @@
     function togglePullOutCard() {
         var card = document.getElementById('pullOutCard');
         var icon = document.getElementById('cardToggleIcon');
-
-        if (card.style.display === 'none') {
-            card.style.display = '';
-            icon.classList.remove('bx-chevron-down');
-            icon.classList.add('bx-chevron-up');
-        } else {
-            card.style.display = 'none';
-            icon.classList.remove('bx-chevron-up');
-            icon.classList.add('bx-chevron-down');
-        }
-    }
-
-    function toggleExpensesCard() {
-        var card = document.getElementById('expensesCard');
-        var icon = document.getElementById('expensesToggleIcon');
 
         if (card.style.display === 'none') {
             card.style.display = '';
