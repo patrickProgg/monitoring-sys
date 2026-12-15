@@ -64,7 +64,7 @@
                 <div class="row">
                     <div class="col-2 d-flex flex-column align-items-start gap-2">
                         <button class="btn btn-primary" onclick="openModal('addExpenses')">
-                            <i class="fas fa-wallet me-1"></i> Add New
+                            <i class="fas fa-file-invoice-dollar me-1"></i> Add New
                         </button>
                     </div>
 
@@ -124,11 +124,11 @@
                                                 </label>
                                                 <select class="form-select  expense-type">
                                                     <option value="">Select type</option>
-                                                    <option value="gas">⛽ Gas</option>
-                                                    <option value="meal">🍽️ Meal</option>
-                                                    <option value="motor_shop">🔧 Motor Shop</option>
-                                                    <option value="ca">💰 Cash Advance</option>
-                                                    <option value="other">📌 Other</option>
+                                                    <option value="gas">Gas</option>
+                                                    <option value="meal">Meal</option>
+                                                    <option value="motor_shop">Motor Shop</option>
+                                                    <option value="ca">Cash Advance</option>
+                                                    <option value="other">Other</option>
                                                 </select>
 
                                                 <input type="text"
@@ -263,7 +263,7 @@
                 render: function (data, type, row) {
                     return `
                         <button class="btn btn-sm btn-success me-1" onclick='openModal("editExpenses", ${JSON.stringify(row)})'>
-                            <i class="fas fa-edit"></i> Edit
+                            <i class="fas fa-pen-to-square"></i> Edit
                         </button>
                         <button class="btn btn-sm btn-danger" onclick="deleteBtn('${data}')">
                             <i class="fas fa-trash"></i> Delete
@@ -306,11 +306,11 @@
                     </label>
                     <select class="form-select  expense-type">
                         <option value="">Select type</option>
-                        <option value="gas">⛽ Gas</option>
-                        <option value="meal">🍽️ Meal</option>
-                        <option value="motor_shop">🔧 Motor Shop</option>
-                        <option value="ca">💰 Cash Advance</option>
-                        <option value="other">📌 Other</option>
+                        <option value="gas">Gas</option>
+                        <option value="meal">Meal</option>
+                        <option value="motor_shop">Motor Shop</option>
+                        <option value="ca">Cash Advance</option>
+                        <option value="other">Other</option>
                     </select>
 
                     <input type="text"
@@ -531,7 +531,7 @@
         const submitBtn = document.getElementById('submitBtn');
         submitBtn.innerHTML = action.startsWith('add') ?
             '<i class="fas fa-plus me-1"></i> Add' :
-            '<i class="fas fa-edit me-1"></i> Update';
+            '<i class="fas fa-pen-to-square me-1"></i> Update';
         if (action === 'editExpenses' && row) {
             $("#expenseRows").empty();
 
@@ -545,11 +545,11 @@
                         </label>
                         <select class="form-select  expense-type">
                             <option value="">Select type</option>
-                            <option value="gas">⛽ Gas</option>
-                            <option value="meal">🍽️ Meal</option>
-                            <option value="motor_shop">🔧 Motor Shop</option>
-                            <option value="ca">💰 Cash Advance</option>
-                            <option value="other">📌 Other</option>
+                            <option value="gas">Gas</option>
+                            <option value="meal">Meal</option>
+                            <option value="motor_shop">Motor Shop</option>
+                            <option value="ca">Cash Advance</option>
+                            <option value="other">Other</option>
                         </select>
 
                         <input type="text"
