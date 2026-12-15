@@ -326,8 +326,8 @@
         <a href="<?= base_url(); ?>pull_out" style="text-decoration: none; color: inherit;">
             <li style="border-bottom: 2px solid rgb(240, 68, 91);">
                 <span class="text">
-                    <h3>₱ <?= number_format($pull_out_bal, 2) ?></h3>
-                    <p>Total Pull Out</p>
+                    <h3 class="text-success">₱ <?= number_format($pull_out_bal, 2) ?></h3>
+                    <p class="text-success">Total Pull Out</p>
                 </span>
             </li>
         </a>
