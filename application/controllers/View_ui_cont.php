@@ -178,7 +178,7 @@ class View_ui_cont extends CI_Controller
             ->amt;
 
         $query = $this->db
-            ->select('processing_fee, ticket, profit, expansion, capital, christmas')
+            ->select('processing_fee, ticket, profit, expansion, capital, christmas, pull_out_bal')
             ->from('tbl_balance')
             ->get();
 
@@ -189,6 +189,7 @@ class View_ui_cont extends CI_Controller
         $data['expansion'] = $result->expansion ?? 0;
         $data['capital'] = $result->capital ?? 0;
         $data['christmas'] = $result->christmas ?? 0;
+        $data['pull_out_bal'] = $result->pull_out_bal ?? 0;
 
         // In your controller, after fetching the data:
         $payment_subquery = "
