@@ -374,7 +374,7 @@
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h3 class="card-title mb-0" style="display: flex; align-items: center; gap: 10px;">
-                        <span class="seasonal-readable-heading">💰 Daily</span>
+                        <span class="seasonal-readable-heading">Daily</span>
                         <div style="display: flex; gap: 5px;">
 
                             <select id="dailyTypeSelect" class="form-control-sm border-info"
@@ -535,7 +535,7 @@
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h3 class="card-title mb-0">
-                        <span class="mr-2 seasonal-readable-heading">📊 Yearly</span>
+                        <span class="mr-2 seasonal-readable-heading">Yearly</span>
                         <select id="dataTypeSelect" class="form-control-sm border-info"
                             style="width: 120px; display: inline-block; height: 28px; color: #444242; border-radius: 6px;">
                             <option value="payments">Payments</option>
@@ -651,7 +651,7 @@
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0 seasonal-readable-heading">🏆 Top Good Clients</h3>
+                    <h3 class="card-title mb-0 seasonal-readable-heading">Top Good Clients</h3>
                     <!-- <span class="badge badge-danger" style="color: #444242;">Least Overduess</span> -->
                 </div>
             </div>
