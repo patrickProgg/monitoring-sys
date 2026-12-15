@@ -407,7 +407,6 @@ class View_ui_cont extends CI_Controller
             ")
             ->from('tbl_loan l')
             ->join('tbl_client c', 'l.cl_id = c.id')
-            ->where("(l.added_amt != 0 AND l.complete_date IS NOT NULL) OR l.status = 'ongoing'", NULL, FALSE)
             ->group_by('1')
             ->get()
             ->result_array();
