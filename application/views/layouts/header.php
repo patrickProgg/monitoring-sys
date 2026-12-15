@@ -404,6 +404,11 @@
             filter: drop-shadow(0 0 5px rgba(132, 216, 255, 0.9));
         }
 
+        body.seasonal-newyear .snowflake {
+            color: #ffe6a3;
+            filter: drop-shadow(0 0 7px rgba(255, 190, 70, 0.9));
+        }
+
         @keyframes ghostFall {
             0% { transform: translateY(-50px) translateX(0) rotate(-8deg); }
             25% { transform: translateY(25vh) translateX(25px) rotate(8deg); }
@@ -447,6 +452,10 @@
             background: linear-gradient(115deg, #24143f, #54247d 58%, #bd5a25);
         }
 
+        body.seasonal-newyear .seasonal-banner {
+            background: linear-gradient(115deg, #18213f, #44346e 58%, #a96e2c);
+        }
+
         body.dashboard-page.seasonal-christmas .box-info li {
             border-bottom-color: #2f966e !important;
             background: linear-gradient(145deg, #fff 65%, #f0faf4);
@@ -467,6 +476,16 @@
             color: #fff;
         }
 
+        body.dashboard-page.seasonal-newyear .box-info li {
+            border-bottom-color: #d2a64d !important;
+            background: linear-gradient(145deg, #fff 65%, #fff9e9);
+        }
+
+        body.dashboard-page.seasonal-newyear .card-header {
+            background: linear-gradient(115deg, #202b50, #69518e 70%, #9f7138);
+            color: #fff;
+        }
+
         @media (max-width: 576px) {
             .seasonal-banner { margin-left: 12px; margin-right: 12px; padding: 12px 14px; }
             .seasonal-banner-countdown { max-width: 115px; }
@@ -474,7 +493,8 @@
 
         @media (prefers-reduced-motion: reduce) {
             body.seasonal-halloween .snowflake,
-            body.seasonal-christmas .snowflake { animation-duration: 24s !important; }
+            body.seasonal-christmas .snowflake,
+            body.seasonal-newyear .snowflake { animation-duration: 24s !important; }
         }
 
         @keyframes fall {
@@ -1015,7 +1035,21 @@
             // Start the Halloween theme 15 days before November 1.
             if (month === 9 && day >= 17) return 'halloween';
             if (month === 11 && day >= 1 && day <= 25) return 'christmas';
+            if ((month === 11 && day >= 26) || (month === 0 && day === 1)) return 'newyear';
             return 'none';
+        }
+
+        function getSeasonalPreviewMode() {
+            const preview = new URLSearchParams(window.location.search).get('seasonal_preview');
+            return ['halloween', 'christmas', 'newyear'].includes(preview) ? preview : null;
+        }
+
+        function getSeasonalPreviewDate(now) {
+            const preview = getSeasonalPreviewMode();
+            if (preview === 'halloween') return new Date(now.getFullYear(), 9, 17);
+            if (preview === 'christmas') return new Date(now.getFullYear(), 11, 1);
+            if (preview === 'newyear') return new Date(now.getFullYear(), 11, 26);
+            return now;
         }
 
         function getSeasonalOverride() {
@@ -1028,7 +1062,7 @@
 
         function updateSeasonalMode(date) {
             currentSeasonalMode = getSeasonalMode(date);
-            document.body.classList.remove('seasonal-halloween', 'seasonal-christmas');
+            document.body.classList.remove('seasonal-halloween', 'seasonal-christmas', 'seasonal-newyear');
 
             if (currentSeasonalMode !== 'none') {
                 document.body.classList.add('seasonal-' + currentSeasonalMode);
@@ -1036,7 +1070,9 @@
 
             const symbols = currentSeasonalMode === 'halloween'
                 ? ['👻', '🦇', '🕸️']
-                : ['❄', '❅', '✦'];
+                : currentSeasonalMode === 'newyear'
+                    ? ['🎉', '🎊', '✨']
+                    : ['❄', '❅', '✦'];
             document.querySelectorAll('#snow .snowflake').forEach(function (flake, index) {
                 flake.textContent = symbols[index % symbols.length];
             });
@@ -1050,23 +1086,32 @@
             }
 
             const isHalloween = currentSeasonalMode === 'halloween';
+            const isChristmas = currentSeasonalMode === 'christmas';
             const target = isHalloween
                 ? new Date(date.getFullYear(), 10, 1)
-                : new Date(date.getFullYear(), 11, 25);
+                : isChristmas
+                    ? new Date(date.getFullYear(), 11, 25)
+                    : new Date(date.getFullYear() + (date.getMonth() === 11 ? 1 : 0), 0, 1);
             const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
             const daysRemaining = Math.max(0, Math.ceil((target - today) / 86400000));
 
-            document.getElementById('seasonal-banner-icon').textContent = isHalloween ? '👻' : '🎄';
+            document.getElementById('seasonal-banner-icon').textContent = isHalloween ? '👻' : isChristmas ? '🎄' : '🎉';
             document.getElementById('seasonal-banner-title').textContent = isHalloween
                 ? 'Spooky season is here'
-                : 'Merry Christmas season';
+                : isChristmas ? 'Merry Christmas season' : 'Happy New Year season';
             document.getElementById('seasonal-banner-date').textContent = date.toLocaleDateString(undefined, {
                 weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
             });
-            document.getElementById('seasonal-banner-countdown').textContent = isHalloween
+            const countdown = isHalloween
                 ? daysRemaining + (daysRemaining === 1 ? ' day until November 1' : ' days until November 1')
-                : daysRemaining === 0 ? 'Merry Christmas!'
-                    : daysRemaining + (daysRemaining === 1 ? ' day until Christmas' : ' days until Christmas');
+                : isChristmas
+                    ? daysRemaining === 0 ? 'Merry Christmas!'
+                        : daysRemaining + (daysRemaining === 1 ? ' day until Christmas' : ' days until Christmas')
+                    : daysRemaining === 0 ? 'Happy New Year!'
+                        : daysRemaining + (daysRemaining === 1 ? ' day until New Year' : ' days until New Year');
+            document.getElementById('seasonal-banner-countdown').textContent = getSeasonalPreviewMode()
+                ? 'PREVIEW · ' + countdown
+                : countdown;
             banner.hidden = false;
         }
 
@@ -1086,7 +1131,8 @@
 
             text.textContent = !enabled ? 'Effects: OFF'
                 : currentSeasonalMode === 'halloween' ? 'Ghosts: ON'
-                    : currentSeasonalMode === 'christmas' ? 'Snow: ON' : 'Effects: ON';
+                    : currentSeasonalMode === 'christmas' ? 'Snow: ON'
+                        : currentSeasonalMode === 'newyear' ? 'Confetti: ON' : 'Effects: ON';
 
             if (persistChoice) {
                 localStorage.setItem('snowEnabled', String(enabled));
@@ -1099,12 +1145,13 @@
 
         function refreshSeasonalMode() {
             const now = new Date();
-            updateSeasonalMode(now);
+            const preview = getSeasonalPreviewMode() !== null;
+            updateSeasonalMode(getSeasonalPreviewDate(now));
 
             const override = getSeasonalOverride();
-            const enabled = override !== null
-                ? override
-                : currentSeasonalMode !== 'none' || localStorage.getItem('snowEnabled') === 'true';
+            const enabled = preview
+                ? true
+                : currentSeasonalMode !== 'none' && override !== false;
             setSeasonalEffectsEnabled(enabled, false);
 
             const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
@@ -1278,6 +1325,11 @@
                     gradient.addColorStop(0.3, 'rgba(177, 103, 238, 0.55)');
                     gradient.addColorStop(0.65, '#d5a4ff');
                     gradient.addColorStop(1, '#ff9b42');
+                } else if (currentSeasonalMode === 'newyear') {
+                    gradient.addColorStop(0, 'rgba(255, 230, 163, 0)');
+                    gradient.addColorStop(0.35, 'rgba(246, 184, 74, 0.55)');
+                    gradient.addColorStop(0.7, '#ffe6a3');
+                    gradient.addColorStop(1, '#e98eb5');
                 } else {
                     gradient.addColorStop(0, 'rgba(224, 247, 255, 0)');
                     gradient.addColorStop(0.15, 'rgba(224, 247, 255, 0.18)');
@@ -1348,7 +1400,9 @@
 
             const particles = currentSeasonalMode === 'halloween'
                 ? ['👻', '🦇', '🕸️']
-                : ['❄', '✦', '✧', '•', '❅'];
+                : currentSeasonalMode === 'newyear'
+                    ? ['✨', '🎉', '⭐']
+                    : ['❄', '✦', '✧', '•', '❅'];
 
             particle.textContent =
                 particles[Math.floor(Math.random() * particles.length)];
@@ -1356,6 +1410,9 @@
             if (currentSeasonalMode === 'halloween') {
                 particle.style.color = '#e5c4ff';
                 particle.style.textShadow = '0 0 6px #a454e8, 0 0 14px rgba(255, 145, 66, .75)';
+            } else if (currentSeasonalMode === 'newyear') {
+                particle.style.color = '#ffe6a3';
+                particle.style.textShadow = '0 0 6px #f6b84a, 0 0 14px rgba(239, 111, 166, .75)';
             } else {
                 particle.style.color = '#2F8FEF';
                 particle.style.textShadow = '0 0 4px #6EC6FF, 0 0 8px #4FA8FF, 0 0 14px rgba(79, 168, 255, 0.75)';
@@ -2308,7 +2365,7 @@
             const iceOverlay =
                 document.getElementById('ice-overlay');
 
-            if (!toggle || !toggle.checked || currentSeasonalMode === 'halloween') {
+            if (!toggle || !toggle.checked || currentSeasonalMode === 'halloween' || currentSeasonalMode === 'newyear') {
                 return;
             }
 
