@@ -483,7 +483,7 @@
         </div>
 
         <div class="modal fade" id="withdrawPullout" data-bs-backdrop="static" data-bs-keyboard="false">
-            <div class="modal-dialog modal-xl" style="max-width:1140px; margin-top: 10px;">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable" style="max-width:1140px; margin-top: 10px;">
                 <div class="modal-content">
 
                     <div class="modal-header bg-light border-bottom">
@@ -676,8 +676,6 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
                             </div>
 
                             <div class="col-lg-7">
