@@ -139,12 +139,24 @@
 
     .withdrawal-balance-grid .card {
         height: 100%;
-        border: 1px solid #e3e9ef !important;
-        box-shadow: none !important;
+        border: 1px solid #e1e8ef !important;
+        border-radius: 10px !important;
+        background: #fff;
+        box-shadow: 0 2px 7px rgba(24, 50, 75, .045) !important;
+        transition: border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .withdrawal-balance-grid .card:hover {
+        border-color: #c3d2df !important;
+        box-shadow: 0 4px 12px rgba(24, 50, 75, .08) !important;
     }
 
     .withdrawal-balance-grid .card-body {
-        padding: 9px 11px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 74px;
+        padding: 9px 12px !important;
     }
 
     .withdrawal-balance-grid label {
@@ -153,11 +165,24 @@
         letter-spacing: .035em;
     }
 
+    .withdrawal-balance-grid label i {
+        color: #a3b1be !important;
+    }
+
+    .withdrawal-balance-grid > .col-6:first-child .card {
+        background: #f0f6fb;
+        border-color: #c8dbea !important;
+    }
+
+    .withdrawal-balance-grid > .col-6:first-child label i {
+        color: #3f7fae !important;
+    }
+
     .withdrawal-balance-grid .withdrawal-balance-value {
         display: block;
         width: 100% !important;
         min-width: 0;
-        font-size: 1rem !important;
+        font-size: 1.2rem !important;
         line-height: 1.3;
         color: #273746;
         font-weight: 700;
@@ -606,7 +631,7 @@
                                                             Expansion
                                                         </label>
                                                         <div class="d-flex align-items-end">
-                                                            <span class="text-dark me-1">₱</span>
+                                                            <span class="text-muted me-1">₱</span>
                                                             <span class="withdrawal-balance-value" id="expansion_balance">0.00</span>
                                                         </div>
                                                     </div>
