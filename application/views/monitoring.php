@@ -50,6 +50,154 @@
         color: white;
     }
 
+    #variance_modal .modal-dialog {
+        max-width: 820px !important;
+    }
+
+    #variance_modal .modal-content,
+    #addVarianceModal .modal-content {
+        overflow: hidden;
+        border: 1px solid #e2e8ef;
+        border-radius: 14px;
+        box-shadow: 0 18px 48px rgba(15, 35, 55, .18);
+    }
+
+    #variance_modal .modal-header,
+    #addVarianceModal .modal-header {
+        padding: 16px 20px;
+        background: #fff !important;
+        border-bottom: 1px solid #e8edf2 !important;
+    }
+
+    #variance_modal .modal-title,
+    #addVarianceModal .modal-title {
+        color: #18324b;
+        font-size: 1.05rem;
+    }
+
+    #variance_modal .modal-body,
+    #addVarianceModal .modal-body {
+        padding: 20px;
+        background: #f7f9fc;
+    }
+
+    #variance_modal .variance-toolbar {
+        min-height: 40px;
+    }
+
+    #variance_modal .variance-toolbar-note {
+        color: #647487;
+        font-size: .84rem;
+    }
+
+    #variance_modal .variance-table-wrap {
+        overflow: hidden;
+        border: 1px solid #e3e9ef;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    #variance_modal #variance_table {
+        margin-bottom: 0;
+    }
+
+    #variance_modal #variance_table thead th {
+        background: #f3f6fa !important;
+        color: #35485a;
+        border-bottom: 1px solid #dfe6ed;
+        font-size: .74rem;
+        font-weight: 600;
+        letter-spacing: .03em;
+    }
+
+    #variance_modal #variance_table th,
+    #variance_modal #variance_table td {
+        padding: 11px 13px;
+        white-space: nowrap;
+    }
+
+    #variance_modal #variance_table tfoot td {
+        background: #f3f6fa;
+        border-top: 1px solid #dfe6ed;
+        color: #344454;
+        font-weight: 600;
+    }
+
+    #variance_modal #total_over,
+    #variance_modal #total_short {
+        color: #18324b !important;
+    }
+
+    #variance_modal .edit-btn,
+    #variance_modal .delete-btn {
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    #variance_modal .edit-btn {
+        color: #245b87;
+        border-color: #c8d8e6;
+        background: #fff;
+    }
+
+    #variance_modal .edit-btn:hover {
+        color: #1c496d;
+        background: #eef5fb;
+        border-color: #abc2d5;
+    }
+
+    #variance_modal .delete-btn {
+        color: #a43d46;
+        border-color: #e6c7ca;
+        background: #fff;
+    }
+
+    #variance_modal .delete-btn:hover {
+        color: #8e3039;
+        background: #fbf2f3;
+        border-color: #dbaeb3;
+    }
+
+    #addVarianceModal .modal-body .card {
+        border: 1px solid #e3e9ef !important;
+        border-radius: 11px !important;
+        box-shadow: none !important;
+    }
+
+    #addVarianceModal .modal-body .card-header {
+        padding: 14px 18px;
+        background: #fff !important;
+        border-bottom: 1px solid #edf0f4 !important;
+    }
+
+    #addVarianceModal .modal-body .card-body {
+        padding: 18px;
+    }
+
+    #addVarianceModal .form-label {
+        color: #536477;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+    }
+
+    #addVarianceModal .form-label > i {
+        display: none;
+    }
+
+    #addVarianceModal .form-control {
+        min-height: 42px;
+        border-color: #d8e0e8;
+        border-radius: 7px;
+    }
+
+    #variance_modal .modal-footer,
+    #addVarianceModal .modal-footer {
+        padding: 14px 20px;
+        background: #fff;
+        border-top: 1px solid #e8edf2 !important;
+    }
+
     /* Summary display */
     .bg-light {
         background-color: #f8f9fa !important;
@@ -867,7 +1015,7 @@
 
             <!-- BULK PAYMENT -->
             <div class="modal fade" id="bulk_payment_modal" data-bs-backdrop="static" data-bs-keyboard="false">
-                <div class="modal-dialog modal-lg" style="max-width: 600px; margin-top: 10px;">
+                <div class="modal-dialog modal-lg" style="max-width: 820px; margin-top: 10px;">
                     <div class="modal-content">
                         <!-- Header -->
                         <div class="modal-header bg-light border-bottom">
@@ -944,11 +1092,11 @@
 
             <!-- VARIANCE MODAL -->
             <div class="modal fade" id="variance_modal" data-bs-backdrop="static" data-bs-keyboard="false">
-                <div class="modal-dialog modal-lg" style="max-width: 600px; margin-top: 10px;">
+                <div class="modal-dialog modal-lg" style="max-width: 820px; margin-top: 10px;">
                     <div class="modal-content">
                         <div class="modal-header bg-light border-bottom">
                             <h5 class="modal-title fw-bold">
-                                <i class="fas fa-balance-scale me-2 text-danger"></i>
+                                <i class="fas fa-balance-scale me-2 text-primary"></i>
                                 Variance Tracking
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -956,13 +1104,14 @@
 
                         <div class="modal-body p-3">
                             <!-- Add New Button -->
-                            <div class="mb-3 text-start">
+                            <div class="variance-toolbar d-flex align-items-center justify-content-between gap-3 mb-3">
+                                <span class="variance-toolbar-note">Review over and short amounts</span>
                                 <button class="btn btn-primary" onclick="openAddVariance()">
                                     <i class="fas fa-plus-circle me-1"></i> Add New
                                 </button>
                             </div>
 
-                            <div class="card-body p-0">
+                            <div class="variance-table-wrap">
                                 <div class="table-responsive">
                                     <table id="variance_table" class="table table-hover mb-0 pb-0" style="width:100%">
                                         <thead class="table-secondary">
@@ -976,12 +1125,12 @@
                                         <tbody>
                                         </tbody>
                                         <tfoot class="table-light">
-                                            <tr style="font-weight: bold;">
+                                            <tr>
                                                 <td class="text-end"><strong>TOTAL:</strong></td>
-                                                <td id="total_over" class="text-danger">
+                                                <td id="total_over">
                                                     <strong>₱0.00</strong>
                                                 </td>
-                                                <td id="total_short" class="text-danger">
+                                                <td id="total_short">
                                                     <strong>₱0.00</strong>
                                                 </td>
                                                 <td></td>
@@ -991,13 +1140,10 @@
                                 </div>
                             </div>
 
-                            <!-- Close Button -->
-                            <div class="row mt-3">
-                                <div class="d-flex justify-content-end">
-                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
-                                        <i class="fas fa-times me-1"></i> Close
-                                    </button>
-                                </div>
+                            <div class="modal-footer border-0 px-0 pb-0 mt-3">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                                    <i class="fas fa-times me-1"></i> Close
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1012,7 +1158,7 @@
                     <div class="modal-content">
                         <div class="modal-header bg-light border-bottom">
                             <h5 class="modal-title fw-bold">
-                                <i class="fas fa-hand-holding-usd me-2 text-danger"></i>
+                                <i class="fas fa-hand-holding-usd me-2 text-primary"></i>
                                 New Variance Data
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -1024,7 +1170,7 @@
                                 <div class="card border-0 shadow-sm rounded-4">
                                     <div class="card-header bg-white border-0">
                                         <h6 class="fw-bold mb-0">
-                                            <i class="fas fa-calculator me-2 text-danger"></i>
+                                            <i class="fas fa-calculator me-2 text-primary"></i>
                                             Variance Details
                                         </h6>
                                     </div>
