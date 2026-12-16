@@ -144,6 +144,10 @@
     }
 
     .withdrawal-balance-grid .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 72px;
         padding: 9px 11px !important;
     }
 
