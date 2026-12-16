@@ -149,15 +149,19 @@
 
     .withdrawal-balance-grid label {
         color: #637487 !important;
-        font-size: .66rem;
+        font-size: .75rem;
         letter-spacing: .035em;
+    }
+
+    .withdrawal-balance-grid .text-muted.me-1 {
+        font-size: 1rem;
     }
 
     .withdrawal-balance-grid .withdrawal-balance-value {
         display: block;
         width: 100% !important;
         min-width: 0;
-        font-size: 1rem !important;
+        font-size: 1.2rem !important;
         line-height: 1.3;
         color: #273746;
         font-weight: 700;
