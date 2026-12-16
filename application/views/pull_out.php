@@ -144,10 +144,6 @@
     }
 
     .withdrawal-balance-grid .card-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 72px;
         padding: 9px 11px !important;
     }
 
@@ -610,7 +606,7 @@
                                                             Expansion
                                                         </label>
                                                         <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
+                                                            <span class="text-dark me-1">₱</span>
                                                             <span class="withdrawal-balance-value" id="expansion_balance">0.00</span>
                                                         </div>
                                                     </div>
