@@ -195,7 +195,7 @@
                                 <div class="card border-0 shadow-sm rounded-4">
                                     <div class="card-header bg-white border-0">
                                         <h6 class="fw-bold mb-0">
-                                            <i class="fas fa-hand-holding-usd me-2 text-success"></i>
+                                            <i class="fas fa-hand-holding-usd me-2 text-primary"></i>
                                             Loan Details
                                         </h6>
                                     </div>
