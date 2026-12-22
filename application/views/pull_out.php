@@ -169,12 +169,12 @@
         color: #a3b1be !important;
     }
 
-    .withdrawal-balance-grid>.col-6:first-child .card {
+    .withdrawal-balance-grid>.col-12 .card {
         background: #f0f6fb;
         border-color: #c8dbea !important;
     }
 
-    .withdrawal-balance-grid>.col-6:first-child label i {
+    .withdrawal-balance-grid>.col-12 label i {
         color: #3f7fae !important;
     }
 
