@@ -174,7 +174,7 @@
         border-color: #c8dbea !important;
     }
 
-    .withdrawal-balance-grid > .col-6:first-child label i {
+    .withdrawal-balance-grid > .col-12:first-child label i {
         color: #3f7fae !important;
     }
 
