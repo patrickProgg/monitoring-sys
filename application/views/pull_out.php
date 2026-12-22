@@ -530,27 +530,6 @@
                             <div class="col-lg-5">
                                 <h6 class="text-uppercase small fw-bold text-muted mb-2">Available Balances</h6>
                                 <div class="row g-2 withdrawal-balance-grid">
-                                    <!-- Pullout Balance -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-danger"
-                                                                style="font-size: 8px;"></i>
-                                                            Pullout Balance
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="total_pullout">0.00</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
 
                                     <!-- Processing Fee -->
                                     <div class="col-6">
@@ -677,6 +656,28 @@
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
                                                             <span class="withdrawal-balance-value" id="christmas_balance">0.00</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Pullout Balance -->
+                                    <div class="col-12">
+                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                            <div class="row g-0">
+                                                <div class="col">
+                                                    <div class="card-body p-3">
+                                                        <label
+                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                            <i class="fas fa-circle me-2 text-danger"
+                                                                style="font-size: 8px;"></i>
+                                                            Pullout Balance
+                                                        </label>
+                                                        <div class="d-flex align-items-end">
+                                                            <span class="text-muted me-1">₱</span>
+                                                            <span class="withdrawal-balance-value" id="total_pullout">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
