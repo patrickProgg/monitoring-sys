@@ -1587,148 +1587,67 @@
                 Swal.close();
 
                 if (response.status === 'success') {
+                    if ($.fn.DataTable.isDataTable('#withdrawalHistoryTable')) {
+                        $('#withdrawalHistoryTable').DataTable().destroy();
+                    }
                     let tbody = $('#withdrawalHistoryTable tbody');
                     tbody.empty();
 
-                    if (response.data.length > 0) {
-                        let currentPage = 1;
-                        const rowsPerPage = 5;
-                        const totalRows = response.data.length;
-                        const totalPages = Math.ceil(totalRows / rowsPerPage);
+                    const categoryLabels = {
+                        processing_fee: { label: 'Processing Fee', color: 'warning', icon: 'fa-receipt' },
+                        ticket: { label: 'Ticket', color: 'info', icon: 'fa-ticket-alt' },
+                        profit: { label: 'Profit', color: 'success', icon: 'fa-chart-line' },
+                        expansion: { label: 'Expansion', color: 'primary', icon: 'fa-expand-arrows-alt' },
+                        capital: { label: 'Capital', color: 'secondary', icon: 'fa-building' },
+                        christmas: { label: 'Christmas Fund', color: 'danger', icon: 'fa-gift' }
+                    };
 
-                        // Category labels and colors
-                        const categoryLabels = {
-                            'processing_fee': { label: 'Processing Fee', color: 'warning', icon: 'fa-receipt' },
-                            'ticket': { label: 'Ticket', color: 'info', icon: 'fa-ticket-alt' },
-                            'profit': { label: 'Profit', color: 'success', icon: 'fa-chart-line' },
-                            'expansion': { label: 'Expansion', color: 'primary', icon: 'fa-expand-arrows-alt' },
-                            'capital': { label: 'Capital', color: 'secondary', icon: 'fa-building' },
-                            'christmas': { label: 'Christmas Fund', color: 'danger', icon: 'fa-gift' }
-                        };
-
-                        function getCategoryBadge(category) {
-                            const cat = categoryLabels[category] || { label: category || 'N/A', color: 'secondary', icon: 'fa-tag' };
-                            return `<span class="badge bg-${cat.color}-soft text-${cat.color} px-3 py-2 rounded-pill">
-                            <i class="fas ${cat.icon} me-1"></i> ${cat.label}
-                        </span>`;
-                        }
-
-                        function displayTablePage(page) {
-                            tbody.empty();
-                            const start = (page - 1) * rowsPerPage;
-                            const end = Math.min(start + rowsPerPage, totalRows);
-
-                            for (let i = start; i < end; i++) {
-                                const item = response.data[i];
-                                let date = new Date(item.date_added);
-                                let formattedDate = date.toLocaleDateString('en-US', {
-                                    year: 'numeric',
-                                    month: 'short',
-                                    day: 'numeric',
-                                });
-
-                                let row = `
-                                <tr>
-                                    <td>${i + 1}</td>
-                                    <td>${formattedDate}</td>
-                                    <td class="fw-bold text-info">₱ ${parseFloat(item.withdraw_amt).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                                    <td>${getCategoryBadge(item.category)}</td>
-                                    <td>${item.status === '1' ? '<span class="badge bg-success">Returned</span>' : '<span class="badge bg-secondary">Active</span>'}</td>
-                                    <td>${item.note || '<span class="text-muted">—</span>'}</td>
-                                    <td>
-                                        <div class="btn-group btn-group-sm" role="group">
-                                            <button class="btn btn-warning btn-sm edit-withdrawal" 
-                                                data-id="${item.id}"
-                                                data-amount="${item.withdraw_amt}"
-                                                data-category="${item.category}"
-                                                data-note="${item.note || ''}"
-                                                data-date="${item.date_added}"
-                                                title="Edit">
-                                                <i class="fas fa-edit"></i>
-                                            </button>
-                                            <button class="btn btn-danger btn-sm delete-withdrawal" 
-                                                data-id="${item.id}"
-                                                data-amount="${item.withdraw_amt}"
-                                                data-category="${item.category}"
-                                                title="Delete">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                            ${item.status == 0 ? `
-                                                <button class="btn btn-success btn-sm return-withdrawal" 
-                                                    data-id="${item.id}"
-                                                    data-amount="${item.withdraw_amt}"
-                                                    data-category="${item.category}"
-                                                    title="Return Amount">
-                                                    <i class="fas fa-undo"></i>
-                                                </button>
-                                            ` : `
-                                                <button class="btn btn-secondary btn-sm" disabled title="Already Returned">
-                                                    <i class="fas fa-check-circle"></i>
-                                                </button>
-                                            `}
-                                        </div>
-                                    </td>
-                                </tr>
-                            `;
-                                tbody.append(row);
-                            }
-
-                            $('#pageInfo').text(`Showing ${start + 1} to ${end} of ${totalRows} entries`);
-                            $('#prevPage').prop('disabled', page === 1);
-                            $('#nextPage').prop('disabled', page === totalPages);
-                            $('#currentPage').text(page);
-                            $('#totalPages').text(totalPages);
-
-                            // Update page selector
-                            let pageSelector = $('#pageSelector');
-                            pageSelector.empty();
-                            for (let i = 1; i <= totalPages; i++) {
-                                pageSelector.append(`<option value="${i}" ${i === page ? 'selected' : ''}>Page ${i}</option>`);
-                            }
-                        }
-
-                        displayTablePage(1);
-
-                        $('.pagination-container').show();
-
-                        $('#prevPage').off('click').on('click', function () {
-                            if (currentPage > 1) {
-                                currentPage--;
-                                displayTablePage(currentPage);
-                            }
-                        });
-
-                        $('#nextPage').off('click').on('click', function () {
-                            if (currentPage < totalPages) {
-                                currentPage++;
-                                displayTablePage(currentPage);
-                            }
-                        });
-
-                        $('#pageSelector').off('change').on('change', function () {
-                            currentPage = parseInt($(this).val());
-                            displayTablePage(currentPage);
-                        });
-
-                        $('#firstPage').off('click').on('click', function () {
-                            currentPage = 1;
-                            displayTablePage(currentPage);
-                        });
-
-                        $('#lastPage').off('click').on('click', function () {
-                            currentPage = totalPages;
-                            displayTablePage(currentPage);
-                        });
-
-                        let totalAmount = response.data.reduce((sum, item) => sum + parseFloat(item.withdraw_amt), 0);
-                        $('#footerTotal').text('₱ ' + totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
-
-                    } else {
-                        tbody.append('<tr><td colspan="7" class="text-center py-5"><i class="fas fa-inbox fa-3x text-muted mb-3"></i><br><span class="text-muted">No withdrawal history found</span></td></tr>');
-                        $('#footerTotal').text('₱0.00');
-                        $('.pagination-container').hide();
+                    function getCategoryBadge(category) {
+                        const cat = categoryLabels[category] || { label: category || 'N/A', color: 'secondary', icon: 'fa-tag' };
+                        return `<span class="badge bg-${cat.color}-soft text-${cat.color} px-3 py-2 rounded-pill"><i class="fas ${cat.icon} me-1"></i> ${cat.label}</span>`;
                     }
 
+                    response.data.forEach(function (item, index) {
+                        const date = new Date(item.date_added);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric', month: 'short', day: 'numeric'
+                        });
+                        const amount = parseFloat(item.withdraw_amt) || 0;
+                        const row = `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${formattedDate}</td>
+                                <td class="fw-bold text-info">&#8369; ${amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                                <td>${getCategoryBadge(item.category)}</td>
+                                <td>${item.status === '1' ? '<span class="badge bg-success">Returned</span>' : '<span class="badge bg-secondary">Active</span>'}</td>
+                                <td>${item.note || '<span class="text-muted">—</span>'}</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button class="btn btn-warning btn-sm edit-withdrawal" data-id="${item.id}" data-amount="${item.withdraw_amt}" data-category="${item.category}" data-note="${item.note || ''}" data-date="${item.date_added}" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-withdrawal" data-id="${item.id}" data-amount="${item.withdraw_amt}" data-category="${item.category}" title="Delete"><i class="fas fa-trash"></i></button>
+                                        ${item.status == 0
+                                            ? `<button class="btn btn-success btn-sm return-withdrawal" data-id="${item.id}" data-amount="${item.withdraw_amt}" data-category="${item.category}" title="Return Amount"><i class="fas fa-undo"></i></button>`
+                                            : `<button class="btn btn-secondary btn-sm" disabled title="Already Returned"><i class="fas fa-check-circle"></i></button>`}
+                                    </div>
+                                </td>
+                            </tr>`;
+                        tbody.append(row);
+                    });
+
+                    $('#withdrawalHistoryTable').DataTable({
+                        pageLength: 10,
+                        lengthMenu: [10, 25, 50, 100],
+                        autoWidth: false,
+                        order: [],
+                        columnDefs: [{ targets: 6, orderable: false }],
+                        language: { emptyTable: 'No withdrawal history found' }
+                    });
+
+                    const totalAmount = response.data.reduce((sum, item) => sum + (parseFloat(item.withdraw_amt) || 0), 0);
+                    $('#footerTotal').text(String.fromCharCode(8369) + ' ' + totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 }));
+                    $('#withdrawHistoryModal').off('shown.bs.modal.withdrawalTable').on('shown.bs.modal.withdrawalTable', function () {
+                        $('#withdrawalHistoryTable').DataTable().columns.adjust();
+                    });
                     $('#withdrawHistoryModal').modal('show');
                 } else {
                     Swal.fire({
