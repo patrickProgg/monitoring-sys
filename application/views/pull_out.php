@@ -677,7 +677,7 @@
                                                                 class="text-muted small text-uppercase fw-bold d-block mb-1">
                                                                 <i class="fas fa-circle me-2 text-danger"
                                                                     style="font-size: 8px;"></i>
-                                                                Pullout Balance
+                                                                Total Pullout Balance
                                                             </label>
                                                             <div class="d-flex align-items-end">
                                                                 <span class="text-muted me-1">₱</span>
