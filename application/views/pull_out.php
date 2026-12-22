@@ -380,8 +380,8 @@
                     <div class="modal-body">
                         <div class="container p-0">
                             <!-- Pull Out Form -->
-                            <div class="card border-0 shadow-sm rounded-4">
-                                <div class="card-header bg-white border-0">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white">
                                     <h6 class="fw-bold mb-0">
                                         <i class="fas fa-money-bill-wave me-2 text-danger"></i>
                                         Pull Out Computation
@@ -878,8 +878,8 @@
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
-                                        <table class="table table-hover mb-0" id="withdrawalHistoryTable">
-                                            <thead class="table-light">
+                                        <table class="table table-hover mb-0" id="withdrawalHistoryTable" style="width:100%">
+                                            <thead class="table-secondary">
                                                 <tr>
                                                     <th style="width: 5%;">#</th>
                                                     <th style="width: 13%;">DATE</th>
@@ -892,7 +892,7 @@
                                             </thead>
                                             <tbody>
                                                 <tr>
-                                                    <td colspan="6" class="text-center py-4">Loading data...</td>
+                                                    <td colspan="7" class="text-center py-4">Loading data...</td>
                                                 </tr>
                                             </tbody>
                                             <tfoot class="table-light">
@@ -902,41 +902,6 @@
                                                 </tr>
                                             </tfoot>
                                         </table>
-                                    </div>
-                                </div>
-                                <div class="pagination-container px-4 pb-4" style="display: none;">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div>
-                                            <span class="text-muted small" id="pageInfo"></span>
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-outline-secondary btn-sm" id="firstPage"
-                                                title="First Page">
-                                                <i class="fas fa-angle-double-left"></i>
-                                            </button>
-                                            <button class="btn btn-outline-secondary btn-sm" id="prevPage"
-                                                title="Previous Page">
-                                                <i class="fas fa-angle-left"></i>
-                                            </button>
-
-                                            <div class="d-flex align-items-center mx-2">
-                                                <span class="mx-1">Page</span>
-                                                <select class="form-select form-select-sm" id="pageSelector"
-                                                    style="width: 80px;">
-                                                    <option value="1">1</option>
-                                                </select>
-                                                <span class="mx-1">of <span id="totalPages">1</span></span>
-                                            </div>
-
-                                            <button class="btn btn-outline-secondary btn-sm" id="nextPage"
-                                                title="Next Page">
-                                                <i class="fas fa-angle-right"></i>
-                                            </button>
-                                            <button class="btn btn-outline-secondary btn-sm" id="lastPage"
-                                                title="Last Page">
-                                                <i class="fas fa-angle-double-right"></i>
-                                            </button>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
