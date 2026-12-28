@@ -179,6 +179,21 @@
         box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
         z-index: 20;
     }
+
+    html.dark-mode body.dashboard-page .box-info li,
+    html.dark-mode body.dashboard-page .box-info li:hover {
+        background-color: #1f2937 !important;
+        color: #f3f4f6 !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+
+    html.dark-mode body.dashboard-page .box-info li .text h3:not(.text-success):not(.text-danger) {
+        color: #f9fafb !important;
+    }
+
+    html.dark-mode body.dashboard-page .box-info li .text p:not(.text-success):not(.text-danger) {
+        color: #d1d5db !important;
+    }
 </style>
 <div id="seasonal-banner" class="seasonal-banner mt-3" role="status" aria-live="polite" hidden>
     <div class="seasonal-banner-copy">
