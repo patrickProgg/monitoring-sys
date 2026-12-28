@@ -467,6 +467,11 @@
         .seasonal-banner-date { display: block; opacity: .88; font-size: 12px; margin-top: 2px; }
         .seasonal-banner-countdown { font-size: 12px; font-weight: 600; text-align: right; }
 
+        body.dashboard-page:not(.seasonal-christmas):not(.seasonal-halloween):not(.seasonal-newyear) .card-header {
+            background: linear-gradient(115deg, #18324b, #2563a6) !important;
+            color: #fff !important;
+        }
+
         body.seasonal-christmas .seasonal-banner {
             background: linear-gradient(115deg, #123d34, #1d7254 58%, #9a2638);
         }
@@ -1009,6 +1014,38 @@
             color: #e5e7eb !important;
         }
 
+        html.dark-mode #main-navbar {
+            background: #0b1220 !important;
+        }
+
+        html.dark-mode .card-header {
+            background-color: #1f2937 !important;
+            background-image: none !important;
+            border-color: #374151 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode body.dashboard-page .card-header {
+            background: #1f2937 !important;
+            border-color: #374151 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode body.dashboard-page:not(.seasonal-christmas):not(.seasonal-halloween):not(.seasonal-newyear) .card-header {
+            background: #1f2937 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode .card-header .card-title,
+        html.dark-mode .card-header h1,
+        html.dark-mode .card-header h2,
+        html.dark-mode .card-header h3,
+        html.dark-mode .card-header h4,
+        html.dark-mode .card-header h5,
+        html.dark-mode .card-header h6 {
+            color: #f9fafb !important;
+        }
+
         html.dark-mode .main-content,
         html.dark-mode .page-content,
         html.dark-mode .container-fluid,
@@ -1287,6 +1324,7 @@
                 // The theme still works for this page when storage is unavailable.
             }
             updateDarkModeButton();
+            document.dispatchEvent(new CustomEvent('loan-theme-change', { detail: { dark: enabled } }));
         }
 
         document.addEventListener('DOMContentLoaded', updateDarkModeButton);

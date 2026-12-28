@@ -790,6 +790,7 @@
         const currentYear = <?php echo $current_year; ?>;
 
         let paymentChart;
+        const isDarkChartTheme = () => document.documentElement.classList.contains('dark-mode');
 
         // Function to format currency
         function formatCurrency(amount) {
@@ -822,7 +823,7 @@
 
                         gradient.addColorStop(0, '#4dabf7');
                         gradient.addColorStop(0.7, '#a5d8ff');
-                        gradient.addColorStop(1, '#ffffff');
+                        gradient.addColorStop(1, isDarkChartTheme() ? '#1f2937' : '#ffffff');
 
                         return gradient;
                     },
@@ -866,11 +867,11 @@
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: 'rgba(0, 0, 0, 0.05)',
+                            color: isDarkChartTheme() ? 'rgba(226, 232, 240, 0.14)' : 'rgba(0, 0, 0, 0.05)',
                             drawBorder: false
                         },
                         ticks: {
-                            color: '#6c757d',
+                            color: isDarkChartTheme() ? '#cbd5e1' : '#6c757d',
                             callback: function (value) {
                                 return formatCurrency(value);
                             }
@@ -878,7 +879,7 @@
                         title: {
                             display: true,
                             text: 'Amount (₱)',
-                            color: '#495057',
+                            color: isDarkChartTheme() ? '#e5e7eb' : '#495057',
                             font: {
                                 size: 14,
                                 weight: 'bold'
@@ -890,7 +891,7 @@
                             display: false
                         },
                         ticks: {
-                            color: '#495057',
+                            color: isDarkChartTheme() ? '#e5e7eb' : '#495057',
                             font: {
                                 size: 13,
                                 weight: '500'
@@ -899,6 +900,16 @@
                     }
                 }
             }
+        });
+
+        document.addEventListener('loan-theme-change', function (event) {
+            if (!paymentChart) return;
+            const dark = event.detail.dark;
+            paymentChart.options.scales.y.grid.color = dark ? 'rgba(226, 232, 240, 0.14)' : 'rgba(0, 0, 0, 0.05)';
+            paymentChart.options.scales.y.ticks.color = dark ? '#cbd5e1' : '#6c757d';
+            paymentChart.options.scales.y.title.color = dark ? '#e5e7eb' : '#495057';
+            paymentChart.options.scales.x.ticks.color = dark ? '#e5e7eb' : '#495057';
+            paymentChart.update();
         });
 
         // Load available years
@@ -1194,13 +1205,15 @@
                             title: {
                                 display: true,
                                 text: 'Performance Score',
+                                color: document.documentElement.classList.contains('dark-mode') ? '#e5e7eb' : '#495057',
                                 font: {
                                     size: 13,
                                     weight: 'bold'
                                 }
                             },
                             grid: {
-                                color: 'rgba(0, 0, 0, 0.1)'
+                                color: document.documentElement.classList.contains('dark-mode')
+                                    ? 'rgba(226, 232, 240, 0.14)' : 'rgba(0, 0, 0, 0.1)'
                             }
                         },
                         y: {
@@ -1208,6 +1221,7 @@
                                 display: false
                             },
                             ticks: {
+                                color: document.documentElement.classList.contains('dark-mode') ? '#e5e7eb' : '#495057',
                                 padding: 15,
                                 font: {
                                     size: 12,
@@ -1231,6 +1245,16 @@
 
         // Initialize with horizontal bar chart
         createHorizontalBarChart();
+
+        document.addEventListener('loan-theme-change', function (event) {
+            if (!goodPayorsChart) return;
+            const color = event.detail.dark ? '#e5e7eb' : '#495057';
+            const gridColor = event.detail.dark ? 'rgba(226, 232, 240, 0.14)' : 'rgba(0, 0, 0, 0.1)';
+            goodPayorsChart.options.scales.x.title.color = color;
+            goodPayorsChart.options.scales.x.grid.color = gridColor;
+            goodPayorsChart.options.scales.y.ticks.color = color;
+            goodPayorsChart.update();
+        });
     });
 
     $(document).ready(function () {
