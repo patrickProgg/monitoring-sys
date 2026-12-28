@@ -1068,13 +1068,30 @@
         html.dark-mode .table > :not(caption) > * > *,
         html.dark-mode .table-striped > tbody > tr:nth-of-type(odd) > *,
         html.dark-mode .table-hover > tbody > tr:hover > * {
-            --bs-table-bg: #1f2937;
+            --bs-table-bg: transparent;
             --bs-table-color: #e5e7eb;
-            --bs-table-striped-bg: #263244;
-            --bs-table-hover-bg: #334155;
-            background-color: #1f2937 !important;
+            --bs-table-striped-bg: transparent;
+            --bs-table-hover-bg: rgba(255, 255, 255, .05);
+            background-color: transparent !important;
             border-color: #374151 !important;
             color: #e5e7eb !important;
+        }
+
+        html.dark-mode .table-hover > tbody > tr:hover > * {
+            background-color: rgba(255, 255, 255, .05) !important;
+        }
+
+        html.dark-mode .box-info li {
+            background-color: #1f2937 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode .box-info li .text h3 {
+            color: #f9fafb !important;
+        }
+
+        html.dark-mode .box-info li .text p:not(.text-danger) {
+            color: #d1d5db !important;
         }
 
         html.dark-mode .text-muted,
