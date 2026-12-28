@@ -183,6 +183,7 @@
     html.dark-mode body.dashboard-page .box-info li,
     html.dark-mode body.dashboard-page .box-info li:hover {
         background-color: #1f2937 !important;
+        background-image: none !important;
         color: #f3f4f6 !important;
         box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
     }
