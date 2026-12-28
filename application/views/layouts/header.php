@@ -1011,6 +1011,7 @@
 
         html.dark-mode #main-navbar {
             background: #0b1220 !important;
+            border-bottom: 1px solid #334155 !important;
         }
 
         html.dark-mode .card-header {
