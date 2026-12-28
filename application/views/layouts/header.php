@@ -1232,7 +1232,7 @@
 
             toggle.checked = enabled;
             const hasSeasonalEffects = currentSeasonalMode !== 'none';
-            if (control) control.style.display = hasSeasonalEffects ? '' : 'none';
+            if (control) control.classList.toggle('d-none', !hasSeasonalEffects);
             snow.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
             cursorDust.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
             cursorTrail.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
