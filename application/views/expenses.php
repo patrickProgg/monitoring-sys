@@ -73,7 +73,7 @@
     }
 
     html.dark-mode .total-value {
-        color: #93c5fd !important;
+        color: #e5e7eb !important;
     }
 
     html.dark-mode .modal-header.bg-light,
