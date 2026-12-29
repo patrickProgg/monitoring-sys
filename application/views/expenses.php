@@ -57,7 +57,7 @@
         background-color: #f8f9fa !important;
     }
 
-    html.dark-mode #content main .table-data > div {
+    html.dark-mode #content main .table-data>div {
         background: #111827 !important;
         color: #e5e7eb !important;
     }
@@ -255,6 +255,7 @@
         serverSide: true,
         searching: true,
         ordering: true,
+        order: [[1, 'desc']],
         ajax: {
             url: '<?php echo site_url('Expenses_cont/get_expenses'); ?>',
             type: 'POST',

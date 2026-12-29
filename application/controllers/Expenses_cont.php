@@ -17,7 +17,7 @@ class Expenses_cont extends CI_Controller
         $history = $this->input->post('history');
 
         $order = $this->input->post('order');
-        $orderColumnIndex = isset($order[1]['column']) ? $order[1]['column'] : 0;
+        $orderColumnIndex = isset($order[0]['column']) ? $order[0]['column'] : 0;
         $orderDir = isset($order[0]['dir']) ? $order[0]['dir'] : 'DESC';
 
         $columns = [
