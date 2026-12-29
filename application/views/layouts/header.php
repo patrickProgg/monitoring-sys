@@ -1132,6 +1132,33 @@
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
+        html.dark-mode .swal2-popup {
+            background: #1f2937 !important;
+            color: #e5e7eb !important;
+            border: 1px solid #374151;
+        }
+
+        html.dark-mode .swal2-title,
+        html.dark-mode .swal2-html-container,
+        html.dark-mode .swal2-content,
+        html.dark-mode .swal2-validation-message,
+        html.dark-mode .swal2-footer {
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode .swal2-input,
+        html.dark-mode .swal2-file,
+        html.dark-mode .swal2-textarea,
+        html.dark-mode .swal2-select {
+            background: #111827 !important;
+            border-color: #4b5563 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode .swal2-validation-message {
+            background: #263244 !important;
+        }
+
         #dark-mode-toggle {
             white-space: nowrap;
             color: #fff;
